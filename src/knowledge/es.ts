@@ -22,13 +22,13 @@ Los estándares más recientes, como USB4, son aún más rápidos.
 
 ## La versión no es lo mismo que la velocidad
 
-Un dispositivo indica para qué versión de USB se fabricó. La velocidad a la que funciona realmente se acuerda al conectarlo, y solo puede ser tan rápida como la parte más lenta de la cadena: el dispositivo, el cable, cualquier concentrador y el puerto de su ordenador. Una memoria USB 3 en un puerto USB 2, o a través de un cable USB 2, funciona a velocidad de USB 2.
+Un dispositivo indica para qué versión de USB se fabricó. La velocidad a la que funciona realmente se acuerda al conectarlo, y solo puede ser tan rápida como la parte más lenta de la cadena: el dispositivo, el cable, cualquier concentrador y el puerto de tu ordenador. Una memoria USB 3 en un puerto USB 2, o a través de un cable USB 2, funciona a velocidad de USB 2.
 
-Por eso Universal USB Detector muestra ambas cosas: la versión que declara el dispositivo y, cuando su ordenador la comunica, la velocidad que ambos han negociado.
+Por eso Universal USB Detector muestra ambas cosas: la versión que declara el dispositivo y, cuando tu ordenador la comunica, la velocidad que ambos han negociado.
 
 ## La forma del conector no es lo mismo que la velocidad
 
-USB-A, USB-B, micro-USB y USB-C son formas de conector. Un cable USB-C puede ser desde un cable de carga lento hasta un cable de datos muy rápido, y muchos dispositivos USB-C solo se comunican a velocidades de USB 2. La única forma de saber lo que obtiene es fijarse en lo que la conexión informa realmente.
+USB-A, USB-B, micro-USB y USB-C son formas de conector. Un cable USB-C puede ser desde un cable de carga lento hasta un cable de datos muy rápido, y muchos dispositivos USB-C solo se comunican a velocidades de USB 2. La única forma de saber lo que obtienes es fijarte en lo que la conexión informa realmente.
 
 ## Megabits, no megabytes
 
@@ -55,11 +55,11 @@ La potencia en vatios es el resultado de multiplicar voltios por amperios. A 5 v
 
 La carga rápida por USB-C funciona de otra manera. Con USB Power Delivery, el cargador y el dispositivo negocian entre ellos una tensión y una corriente más altas, hasta 240 W con la última versión del estándar. Esa negociación tiene lugar en chips dedicados en cada extremo del cable, no en la comunicación USB normal que puede ver el software del ordenador.
 
-Por eso ninguna aplicación corriente puede decirle qué potencia ha acordado un cargador USB-C con su portátil. Para medirla necesita un pequeño comprobador de hardware que se coloca entre el cargador y el dispositivo.
+Por eso ninguna aplicación corriente puede decirte qué potencia ha acordado un cargador USB-C con tu portátil. Para medirla necesitas un pequeño comprobador de hardware que se coloca entre el cargador y el dispositivo.
 
 ## Los cargadores no son dispositivos USB
 
-Un cargador suministra energía, pero no se identifica como dispositivo en la conexión USB, así que nunca aparece en la lista de dispositivos. En su lugar, Universal USB Detector muestra la carga en un panel aparte, a partir de lo que su sistema operativo informa sobre la fuente de alimentación y la batería.`,
+Un cargador suministra energía, pero no se identifica como dispositivo en la conexión USB, así que nunca aparece en la lista de dispositivos. En su lugar, Universal USB Detector muestra la carga en un panel aparte, a partir de lo que tu sistema operativo informa sobre la fuente de alimentación y la batería.`,
   },
   {
     id: 'charge-only-cables',
@@ -76,7 +76,7 @@ Un ordenador solo ve dispositivos, nunca cables. Un cable por sí solo no tiene 
 
 ## La prueba práctica
 
-La forma fiable de averiguarlo es probar: conecte a través del cable un dispositivo que sepa que funciona y compruebe si el ordenador lo detecta. Si el dispositivo aparece, el cable transmite datos además de energía. Universal USB Detector incluye una versión guiada de esta prueba; consulte el artículo sobre cómo probar un cable.
+La forma fiable de averiguarlo es probar: conecta a través del cable un dispositivo que sepas que funciona y comprueba si el ordenador lo detecta. Si el dispositivo aparece, el cable transmite datos además de energía. Universal USB Detector incluye una versión guiada de esta prueba; consulta el artículo sobre cómo probar un cable.
 
 ## Señales de un cable solo de carga
 
@@ -84,31 +84,31 @@ La forma fiable de averiguarlo es probar: conecte a través del cable un disposi
 - El mismo dispositivo se reconoce al instante con otro cable.
 - El cable venía con un producto que solo necesitaba cargarse, como una lámpara, un ventilador o unos auriculares inalámbricos.
 
-Cuando encuentre uno, merece la pena etiquetarlo para que no vuelva a pillarle desprevenido.`,
+Cuando encuentres uno, merece la pena etiquetarlo para que no vuelva a pillarte desprevenido.`,
   },
   {
     id: 'what-the-app-reads',
     title: "Qué lee la aplicación y cómo",
     summary: "De dónde sale cada dato y los límites de lo que puede ver el software.",
     group: "Cómo funciona",
-    body: `Universal USB Detector es una aplicación de escritorio para Windows y macOS. Cuando se conecta un dispositivo USB, este se describe ante su ordenador en un formato estándar. La aplicación lee esa descripción, la convierte en lenguaje sencillo y actualiza la lista en cuanto se conecta o se retira algo.
+    body: `Universal USB Detector es una aplicación de escritorio para Windows y macOS. Cuando se conecta un dispositivo USB, este se describe ante tu ordenador en un formato estándar. La aplicación lee esa descripción, la convierte en lenguaje sencillo y actualiza la lista en cuanto se conecta o se retira algo.
 
 ## Qué significa cada dato
 
 - **Versión de USB** — la versión para la que el dispositivo dice haber sido fabricado.
-- **Velocidad** — la velocidad que su ordenador ha negociado con el dispositivo, así que un dispositivo rápido en un puerto lento muestra la velocidad más baja. Si no se puede leer con certeza, la aplicación muestra el máximo que permite la versión USB del dispositivo, o un límite inferior que indique el propio dispositivo, marcado como «hasta», en lugar de fingir que la ha medido. En Windows, la aplicación no puede distinguir entre 10 y 20 Gbps, así que allí ambas aparecen como 10 Gbps o más.
+- **Velocidad** — la velocidad que tu ordenador ha negociado con el dispositivo, así que un dispositivo rápido en un puerto lento muestra la velocidad más baja. Si no se puede leer con certeza, la aplicación muestra el máximo que permite la versión USB del dispositivo, o un límite inferior que indique el propio dispositivo, marcado como «hasta», en lugar de fingir que la ha medido. En Windows, la aplicación no puede distinguir entre 10 y 20 Gbps, así que allí ambas aparecen como 10 Gbps o más.
 - **Función** — qué tipo de dispositivo es, como almacenamiento, teclado o ratón, cámara, audio o concentrador, según los códigos de clase estándar que declara el dispositivo. Un dispositivo puede tener más de una.
 - **Potencia solicitada** — la corriente máxima que pide el dispositivo, en miliamperios y en vatios a 5 voltios.
 - **Fabricante, producto y número de serie** — el nombre que el propio dispositivo se da. Estos datos se obtienen en la medida de lo posible: en Windows suelen aparecer vacíos en los dispositivos que el sistema ya ha asumido con su propio controlador.
-- **Datos** — todo lo que aparece en la lista tiene líneas de datos que funcionan, porque un dispositivo solo puede aparecer si se ha comunicado con su ordenador.
+- **Datos** — todo lo que aparece en la lista tiene líneas de datos que funcionan, porque un dispositivo solo puede aparecer si se ha comunicado con tu ordenador.
 
 ## El panel de carga
 
-Los cargadores nunca aparecen como dispositivos USB, así que la carga tiene su propio panel. En Windows muestra si está conectado a la red eléctrica o funcionando con batería, el nivel y la tensión de la batería y el ritmo al que la energía entra en la batería o sale de ella. En otros sistemas solo se sabe si el adaptador de corriente está conectado.
+Los cargadores nunca aparecen como dispositivos USB, así que la carga tiene su propio panel. En Windows muestra si estás conectado a la red eléctrica o funcionando con batería, el nivel y la tensión de la batería y el ritmo al que la energía entra en la batería o sale de ella. En otros sistemas solo se sabe si el adaptador de corriente está conectado.
 
 El ritmo de carga es lo que fluye hacia la batería, no lo que el cargador puede suministrar. Una batería casi llena solo admite un hilo de corriente, incluso con un cargador potente.
 
-## Lo que no puede decirle
+## Lo que no puede decirte
 
 - La potencia que ha negociado un cargador USB-C. Para eso hace falta un comprobador de hardware en línea.
 - La corriente nominal de un cable o su chip marcador.
@@ -116,7 +116,7 @@ El ritmo de carga es lo que fluye hacia la batería, no lo que el cargador puede
 
 ## Organizar la lista
 
-Los dispositivos que conecte mientras la aplicación está abierta, y cualquier memoria USB o disco, aparecen en la zona principal. Los dispositivos integrados y los concentradores están en una sección contraída; puede mostrar cualquiera de ellos y la aplicación lo recordará. También puede ocultar un dispositivo y restaurarlo más tarde.`,
+Los dispositivos que conectes mientras la aplicación está abierta, y cualquier memoria USB o disco, aparecen en la zona principal. Los dispositivos integrados y los concentradores están en una sección contraída; puedes mostrar cualquiera de ellos y la aplicación lo recordará. También puedes ocultar un dispositivo y restaurarlo más tarde.`,
   },
   {
     id: 'testing-a-cable',
@@ -127,49 +127,49 @@ Los dispositivos que conecte mientras la aplicación está abierta, y cualquier 
 
 ## Cómo hacerla
 
-1. Abra **Probar un cable**. La aplicación anota todos los dispositivos conectados en ese momento.
-2. Conecte el cable a su ordenador.
-3. Conecte en el otro extremo del cable un dispositivo que sepa que funciona, como una memoria USB, un teclado o un teléfono.
-4. Espere. La aplicación vigila la aparición de un nuevo dispositivo durante un máximo de 30 segundos.
+1. Abre **Probar un cable**. La aplicación anota todos los dispositivos conectados en ese momento.
+2. Conecta el cable a tu ordenador.
+3. Conecta en el otro extremo del cable un dispositivo que sepas que funciona, como una memoria USB, un teclado o un teléfono.
+4. Espera. La aplicación vigila la aparición de un nuevo dispositivo durante un máximo de 30 segundos.
 
 ## Cómo interpretar el resultado
 
-- **Aparece un dispositivo** — el cable transmite datos además de energía. La aplicación muestra lo que ha encontrado y puede probar otro.
-- **No aparece nada** — puede que el cable sea solo de carga. También es posible que el dispositivo utilizado no se presente como dispositivo de datos, o que necesite su propia fuente de alimentación. Vuelva a intentarlo con otro dispositivo que sepa que funciona antes de culpar al cable.
+- **Aparece un dispositivo** — el cable transmite datos además de energía. La aplicación muestra lo que ha encontrado y puedes probar otro.
+- **No aparece nada** — puede que el cable sea solo de carga. También es posible que el dispositivo utilizado no se presente como dispositivo de datos, o que necesite su propia fuente de alimentación. Vuelve a intentarlo con otro dispositivo que sepas que funciona antes de culpar al cable.
 
 ## Consejos
 
-- Utilice un dispositivo sencillo para la prueba. Una memoria USB o un teclado con cable es ideal, porque aparece al instante y no necesita configuración.
+- Utiliza un dispositivo sencillo para la prueba. Una memoria USB o un teclado con cable es ideal, porque aparece al instante y no necesita configuración.
 - Algunos teléfonos solo aparecen como dispositivo de datos después de desbloquearlos o de permitir la conexión en su pantalla.
-- Conecte directamente al ordenador en lugar de a través de un concentrador, para no acabar probando el concentrador.
-- Una prueba superada demuestra que el cable transmite datos. No le indica la velocidad máxima del cable ni la corriente para la que está diseñado.`,
+- Conecta directamente al ordenador en lugar de a través de un concentrador, para no acabar probando el concentrador.
+- Una prueba superada demuestra que el cable transmite datos. No te indica la velocidad máxima del cable ni la corriente para la que está diseñado.`,
   },
   {
     id: 'privacy-and-security',
-    title: "Qué sale de su ordenador",
-    summary: "No se sube nada sobre sus dispositivos y no hace falta ninguna cuenta.",
+    title: "Qué sale de tu ordenador",
+    summary: "No se sube nada sobre tus dispositivos y no hace falta ninguna cuenta.",
     group: "Privacidad y seguridad",
-    body: `Universal USB Detector funciona íntegramente en su ordenador. Lee sus dispositivos USB y el estado de la alimentación de forma local y se los muestra. Nada de esa información se sube a ninguna parte.
+    body: `Universal USB Detector funciona íntegramente en tu ordenador. Lee tus dispositivos USB y el estado de la alimentación de forma local y te los muestra. Nada de esa información se sube a ninguna parte.
 
 ## Sin cuenta
 
-No hay una cuenta propia, y nada en la aplicación la necesita. Ajustar esta app ofrece un discreto inicio de sesión, que solo trae sus ajustes comunes a todo el conjunto, como el esquema de colores y el idioma; nada sobre sus dispositivos se vincula a él.
+No hay una cuenta propia, y nada en la aplicación la necesita. Ajustar esta app ofrece un discreto inicio de sesión, que solo trae tus ajustes comunes a todo el conjunto, como el esquema de colores y el idioma; nada sobre tus dispositivos se vincula a él.
 
 ## Lo que sí envía la aplicación
 
-La aplicación no envía nada para que se la cuente: no hay recuento de usuarios ni de aperturas, y no guarda ningún número que identifique este ordenador. El menú puede cargar la lista de cambios recientes de la aplicación. Esa solicitud no contiene nada sobre sus dispositivos USB, su batería ni sus archivos.
+La aplicación no envía nada para que se la cuente: no hay recuento de usuarios ni de aperturas, y no guarda ningún número que identifique este ordenador. El menú puede cargar la lista de cambios recientes de la aplicación. Esa solicitud no contiene nada sobre tus dispositivos USB, tu batería ni tus archivos.
 
-## Lo que se guarda en su ordenador
+## Lo que se guarda en tu ordenador
 
-La aplicación recuerda qué dispositivos ha ocultado y qué dispositivos integrados ha decidido mostrar, para que la lista tenga el mismo aspecto la próxima vez. La aplicación lo guarda en este ordenador y en ningún otro sitio.
+La aplicación recuerda qué dispositivos has ocultado y qué dispositivos integrados has decidido mostrar, para que la lista tenga el mismo aspecto la próxima vez. La aplicación lo guarda en este ordenador y en ningún otro sitio.
 
-## Lo que la aplicación hace con sus dispositivos
+## Lo que la aplicación hace con tus dispositivos
 
-Solo lee. Para conocer el nombre de un dispositivo, la aplicación lo abre brevemente, le pide su nombre, fabricante y número de serie, y vuelve a cerrarlo. No cambia la configuración de sus dispositivos, no escribe en ellos ni examina los archivos de una unidad.
+Solo lee. Para conocer el nombre de un dispositivo, la aplicación lo abre brevemente, le pide su nombre, fabricante y número de serie, y vuelve a cerrarlo. No cambia la configuración de tus dispositivos, no escribe en ellos ni examina los archivos de una unidad.
 
 ## Cómo está construida la aplicación
 
-La parte de la aplicación que se comunica con el hardware USB está separada de la parte que dibuja la ventana. La ventana en sí no tiene acceso directo a su sistema; solo recibe la lista final de dispositivos. La aplicación es de código abierto, así que cualquiera puede comprobar exactamente lo que hace.`,
+La parte de la aplicación que se comunica con el hardware USB está separada de la parte que dibuja la ventana. La ventana en sí no tiene acceso directo a tu sistema; solo recibe la lista final de dispositivos. La aplicación es de código abierto, así que cualquiera puede comprobar exactamente lo que hace.`,
   },
 ]
 

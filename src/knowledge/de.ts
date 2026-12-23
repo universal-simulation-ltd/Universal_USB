@@ -22,13 +22,13 @@ Neuere Standards wie USB4 sind noch schneller.
 
 ## Version ist nicht gleich Geschwindigkeit
 
-Ein Gerät meldet, für welche USB-Version es gebaut wurde. Die Geschwindigkeit, mit der es tatsächlich läuft, wird beim Einstecken ausgehandelt und kann nur so hoch sein wie die des langsamsten Glieds der Kette: das Gerät, das Kabel, ein etwaiger Hub und der Anschluss an Ihrem Computer. Ein USB-3-Stick an einem USB-2-Anschluss oder über ein USB-2-Kabel läuft mit USB-2-Geschwindigkeit.
+Ein Gerät meldet, für welche USB-Version es gebaut wurde. Die Geschwindigkeit, mit der es tatsächlich läuft, wird beim Einstecken ausgehandelt und kann nur so hoch sein wie die des langsamsten Glieds der Kette: das Gerät, das Kabel, ein etwaiger Hub und der Anschluss an deinem Computer. Ein USB-3-Stick an einem USB-2-Anschluss oder über ein USB-2-Kabel läuft mit USB-2-Geschwindigkeit.
 
-Deshalb zeigt Universal USB Detector beides an: die Version, die das Gerät angibt, und, sofern Ihr Computer sie meldet, die Geschwindigkeit, die beide ausgehandelt haben.
+Deshalb zeigt Universal USB Detector beides an: die Version, die das Gerät angibt, und, sofern dein Computer sie meldet, die Geschwindigkeit, die beide ausgehandelt haben.
 
 ## Steckerform ist nicht gleich Geschwindigkeit
 
-USB-A, USB-B, Micro-USB und USB-C sind Steckerformen. Ein USB-C-Kabel kann alles sein, vom langsamen Ladekabel bis zum sehr schnellen Datenkabel, und viele USB-C-Geräte kommunizieren nur mit USB-2-Geschwindigkeit. Die einzige Möglichkeit herauszufinden, was Sie bekommen, ist ein Blick darauf, was die Verbindung tatsächlich meldet.
+USB-A, USB-B, Micro-USB und USB-C sind Steckerformen. Ein USB-C-Kabel kann alles sein, vom langsamen Ladekabel bis zum sehr schnellen Datenkabel, und viele USB-C-Geräte kommunizieren nur mit USB-2-Geschwindigkeit. Die einzige Möglichkeit herauszufinden, was du bekommst, ist ein Blick darauf, was die Verbindung tatsächlich meldet.
 
 ## Megabit, nicht Megabyte
 
@@ -55,11 +55,11 @@ Die Leistung in Watt ergibt sich aus Volt mal Ampere. Bei 5 Volt entsprechen 500
 
 Schnellladen über USB-C funktioniert anders. Mit USB Power Delivery handeln Ladegerät und Gerät untereinander eine höhere Spannung und Stromstärke aus, mit der neuesten Version des Standards bis zu 240 W. Diese Aushandlung findet in eigenen Chips an beiden Enden des Kabels statt, nicht in der normalen USB-Kommunikation, die die Software des Computers sehen kann.
 
-Deshalb kann Ihnen keine gewöhnliche App sagen, welche Leistung ein USB-C-Ladegerät mit Ihrem Laptop vereinbart hat. Um sie zu messen, brauchen Sie ein kleines Hardware-Messgerät, das zwischen Ladegerät und Gerät gesteckt wird.
+Deshalb kann dir keine gewöhnliche App sagen, welche Leistung ein USB-C-Ladegerät mit deinem Laptop vereinbart hat. Um sie zu messen, brauchst du ein kleines Hardware-Messgerät, das zwischen Ladegerät und Gerät gesteckt wird.
 
 ## Ladegeräte sind keine USB-Geräte
 
-Ein Ladegerät liefert Strom, gibt sich auf der USB-Verbindung aber nicht als Gerät zu erkennen und erscheint daher nie in der Geräteliste. Universal USB Detector zeigt das Laden stattdessen in einem eigenen Bereich an und stützt sich dabei auf das, was Ihr Betriebssystem über Stromversorgung und Akku meldet.`,
+Ein Ladegerät liefert Strom, gibt sich auf der USB-Verbindung aber nicht als Gerät zu erkennen und erscheint daher nie in der Geräteliste. Universal USB Detector zeigt das Laden stattdessen in einem eigenen Bereich an und stützt sich dabei auf das, was dein Betriebssystem über Stromversorgung und Akku meldet.`,
   },
   {
     id: 'charge-only-cables',
@@ -76,39 +76,39 @@ Ein Computer sieht immer nur Geräte, nie Kabel. Ein Kabel allein hat nichts zu 
 
 ## Der praktische Test
 
-Zuverlässig finden Sie es heraus, indem Sie es ausprobieren: Schließen Sie über das Kabel ein Gerät an, von dem Sie wissen, dass es funktioniert, und sehen Sie nach, ob der Computer es bemerkt. Erscheint das Gerät, überträgt das Kabel neben Strom auch Daten. Universal USB Detector bietet eine geführte Version dieses Tests; siehe den Artikel zum Testen eines Kabels.
+Zuverlässig findest du es heraus, indem du es ausprobierst: Schließe über das Kabel ein Gerät an, von dem du weißt, dass es funktioniert, und sieh nach, ob der Computer es bemerkt. Erscheint das Gerät, überträgt das Kabel neben Strom auch Daten. Universal USB Detector bietet eine geführte Version dieses Tests; siehe den Artikel zum Testen eines Kabels.
 
 ## Anzeichen für ein reines Ladekabel
 
-- Das Gerät lädt, aber der Computer reagiert nicht, wenn Sie es einstecken.
+- Das Gerät lädt, aber der Computer reagiert nicht, wenn du es einsteckst.
 - Dasselbe Gerät wird mit einem anderen Kabel sofort erkannt.
 - Das Kabel lag einem Produkt bei, das nur geladen werden musste, etwa einer Lampe, einem Ventilator oder kabellosen Ohrhörern.
 
-Wenn Sie eines gefunden haben, lohnt es sich, es zu beschriften, damit es Sie nicht noch einmal in die Irre führt.`,
+Wenn du eines gefunden hast, lohnt es sich, es zu beschriften, damit es dich nicht noch einmal in die Irre führt.`,
   },
   {
     id: 'what-the-app-reads',
     title: "Was die App ausliest und wie",
     summary: "Woher jeder Wert stammt und wo die Grenzen dessen liegen, was Software sehen kann.",
     group: "So funktioniert es",
-    body: `Universal USB Detector ist eine Desktop-App für Windows und macOS. Wenn ein USB-Gerät eingesteckt wird, beschreibt es sich Ihrem Computer gegenüber in einem Standardformat. Die App liest diese Beschreibung, übersetzt sie in verständliche Sprache und aktualisiert die Liste, sobald etwas eingesteckt oder entfernt wird.
+    body: `Universal USB Detector ist eine Desktop-App für Windows und macOS. Wenn ein USB-Gerät eingesteckt wird, beschreibt es sich deinem Computer gegenüber in einem Standardformat. Die App liest diese Beschreibung, übersetzt sie in verständliche Sprache und aktualisiert die Liste, sobald etwas eingesteckt oder entfernt wird.
 
 ## Was die einzelnen Werte bedeuten
 
 - **USB-Version** — die Version, für die das Gerät nach eigener Angabe gebaut wurde.
-- **Geschwindigkeit** — die Geschwindigkeit, die Ihr Computer mit dem Gerät ausgehandelt hat; ein schnelles Gerät an einem langsamen Anschluss zeigt also die niedrigere Geschwindigkeit. Lässt sie sich nicht sicher auslesen, zeigt die App das Maximum, das die USB-Version des Geräts erlaubt, oder eine niedrigere Grenze, die das Gerät selbst angibt, mit dem Zusatz „bis zu“, statt so zu tun, als hätte sie es gemessen. Unter Windows kann die App 10 und 20 Gbit/s nicht unterscheiden, daher wird dort beides als 10 Gbit/s oder mehr angezeigt.
+- **Geschwindigkeit** — die Geschwindigkeit, die dein Computer mit dem Gerät ausgehandelt hat; ein schnelles Gerät an einem langsamen Anschluss zeigt also die niedrigere Geschwindigkeit. Lässt sie sich nicht sicher auslesen, zeigt die App das Maximum, das die USB-Version des Geräts erlaubt, oder eine niedrigere Grenze, die das Gerät selbst angibt, mit dem Zusatz „bis zu“, statt so zu tun, als hätte sie es gemessen. Unter Windows kann die App 10 und 20 Gbit/s nicht unterscheiden, daher wird dort beides als 10 Gbit/s oder mehr angezeigt.
 - **Funktion** — welche Art von Gerät es ist, etwa Speicher, Tastatur oder Maus, Kamera, Audio oder Hub, anhand der Standard-Klassencodes, die das Gerät angibt. Ein Gerät kann mehrere haben.
 - **Angeforderte Leistung** — die höchste Stromstärke, die das Gerät anfordert, angezeigt in Milliampere und in Watt bei 5 Volt.
 - **Hersteller, Produkt und Seriennummer** — der Name, den sich das Gerät selbst gibt. Diese Angaben sind ohne Gewähr: Unter Windows sind sie oft leer bei Geräten, die das System bereits mit einem eigenen Treiber belegt hat.
-- **Daten** — alles, was in der Liste erscheint, hat funktionierende Datenleitungen, denn ein Gerät kann nur erscheinen, wenn es mit Ihrem Computer kommuniziert hat.
+- **Daten** — alles, was in der Liste erscheint, hat funktionierende Datenleitungen, denn ein Gerät kann nur erscheinen, wenn es mit deinem Computer kommuniziert hat.
 
 ## Der Ladebereich
 
-Ladegeräte erscheinen nie als USB-Geräte, deshalb hat das Laden einen eigenen Bereich. Unter Windows zeigt er, ob Sie am Netz oder im Akkubetrieb sind, den Ladestand und die Spannung des Akkus sowie die Rate, mit der Energie in den Akku fließt oder ihn verlässt. Auf anderen Systemen ist nur verfügbar, ob das Netzteil angeschlossen ist.
+Ladegeräte erscheinen nie als USB-Geräte, deshalb hat das Laden einen eigenen Bereich. Unter Windows zeigt er, ob du am Netz oder im Akkubetrieb bist, den Ladestand und die Spannung des Akkus sowie die Rate, mit der Energie in den Akku fließt oder ihn verlässt. Auf anderen Systemen ist nur verfügbar, ob das Netzteil angeschlossen ist.
 
 Die Laderate ist das, was in den Akku fließt, nicht das, was das Ladegerät liefern kann. Ein fast voller Akku nimmt selbst an einem leistungsstarken Ladegerät nur ein Rinnsal auf.
 
-## Was sie Ihnen nicht sagen kann
+## Was sie dir nicht sagen kann
 
 - Die Leistung, die ein USB-C-Ladegerät ausgehandelt hat. Dafür ist ein zwischengestecktes Hardware-Messgerät nötig.
 - Die Strombelastbarkeit eines Kabels oder seinen Markierungschip.
@@ -116,7 +116,7 @@ Die Laderate ist das, was in den Akku fließt, nicht das, was das Ladegerät lie
 
 ## Die Liste ordnen
 
-Geräte, die Sie bei geöffneter App einstecken, sowie jeder USB-Stick und jedes Laufwerk erscheinen im Hauptbereich. Eingebaute Geräte und Hubs befinden sich in einem eingeklappten Abschnitt; Sie können jedes davon einblenden, und die App merkt sich das. Sie können auch ein Gerät ausblenden und es später wiederherstellen.`,
+Geräte, die du bei geöffneter App einsteckst, sowie jeder USB-Stick und jedes Laufwerk erscheinen im Hauptbereich. Eingebaute Geräte und Hubs befinden sich in einem eingeklappten Abschnitt; du kannst jedes davon einblenden, und die App merkt sich das. Du kannst auch ein Gerät ausblenden und es später wiederherstellen.`,
   },
   {
     id: 'testing-a-cable',
@@ -125,51 +125,51 @@ Geräte, die Sie bei geöffneter App einstecken, sowie jeder USB-Stick und jedes
     group: "So funktioniert es",
     body: `Da ein Computer ein Kabel nicht direkt sehen kann, funktioniert der Kabeltest so, dass auf ein Gerät gewartet wird, das über das Kabel erscheint.
 
-## So führen Sie ihn durch
+## So führst du ihn durch
 
-1. Öffnen Sie **Kabel testen**. Die App merkt sich alle Geräte, die in diesem Moment angeschlossen sind.
-2. Stecken Sie das Kabel in Ihren Computer.
-3. Schließen Sie am anderen Ende des Kabels ein Gerät an, von dem Sie wissen, dass es funktioniert, etwa einen USB-Stick, eine Tastatur oder ein Telefon.
-4. Warten Sie. Die App achtet bis zu 30 Sekunden lang auf ein neues Gerät.
+1. Öffne **Kabel testen**. Die App merkt sich alle Geräte, die in diesem Moment angeschlossen sind.
+2. Stecke das Kabel in deinen Computer.
+3. Schließe am anderen Ende des Kabels ein Gerät an, von dem du weißt, dass es funktioniert, etwa einen USB-Stick, eine Tastatur oder ein Telefon.
+4. Warte. Die App achtet bis zu 30 Sekunden lang auf ein neues Gerät.
 
 ## Das Ergebnis verstehen
 
-- **Ein Gerät erscheint** — das Kabel überträgt neben Strom auch Daten. Die App zeigt, was sie gefunden hat, und Sie können ein weiteres testen.
-- **Nichts erscheint** — das Kabel ist möglicherweise ein reines Ladekabel. Es ist auch möglich, dass sich das verwendete Gerät nicht als Datengerät zu erkennen gibt oder ein eigenes Netzteil braucht. Versuchen Sie es mit einem anderen Gerät, von dem Sie wissen, dass es funktioniert, bevor Sie dem Kabel die Schuld geben.
+- **Ein Gerät erscheint** — das Kabel überträgt neben Strom auch Daten. Die App zeigt, was sie gefunden hat, und du kannst ein weiteres testen.
+- **Nichts erscheint** — das Kabel ist möglicherweise ein reines Ladekabel. Es ist auch möglich, dass sich das verwendete Gerät nicht als Datengerät zu erkennen gibt oder ein eigenes Netzteil braucht. Versuche es mit einem anderen Gerät, von dem du weißt, dass es funktioniert, bevor du dem Kabel die Schuld gibst.
 
 ## Tipps
 
-- Verwenden Sie für den Test ein einfaches Gerät. Ein USB-Stick oder eine kabelgebundene Tastatur ist ideal, weil sie sofort erscheinen und keine Einrichtung brauchen.
-- Manche Telefone erscheinen erst als Datengerät, wenn Sie sie entsperren oder die Verbindung auf dem Bildschirm des Telefons zulassen.
-- Stecken Sie direkt am Computer ein statt über einen Hub, damit Sie am Ende nicht den Hub testen.
-- Ein bestandener Test beweist, dass das Kabel Daten überträgt. Er sagt Ihnen weder die Höchstgeschwindigkeit des Kabels noch, für welche Stromstärke es ausgelegt ist.`,
+- Verwende für den Test ein einfaches Gerät. Ein USB-Stick oder eine kabelgebundene Tastatur ist ideal, weil sie sofort erscheinen und keine Einrichtung brauchen.
+- Manche Telefone erscheinen erst als Datengerät, wenn du sie entsperrst oder die Verbindung auf dem Bildschirm des Telefons zulässt.
+- Stecke direkt am Computer ein statt über einen Hub, damit du am Ende nicht den Hub testest.
+- Ein bestandener Test beweist, dass das Kabel Daten überträgt. Er sagt dir weder die Höchstgeschwindigkeit des Kabels noch, für welche Stromstärke es ausgelegt ist.`,
   },
   {
     id: 'privacy-and-security',
-    title: "Was Ihren Computer verlässt",
-    summary: "Nichts über Ihre Geräte wird hochgeladen, und Sie brauchen kein Konto.",
+    title: "Was deinen Computer verlässt",
+    summary: "Nichts über deine Geräte wird hochgeladen, und du brauchst kein Konto.",
     group: "Datenschutz und Sicherheit",
-    body: `Universal USB Detector arbeitet vollständig auf Ihrem Computer. Die App liest Ihre USB-Geräte und Ihren Stromversorgungsstatus lokal aus und zeigt sie Ihnen an. Keine dieser Informationen wird irgendwohin hochgeladen.
+    body: `Universal USB Detector arbeitet vollständig auf deinem Computer. Die App liest deine USB-Geräte und deinen Stromversorgungsstatus lokal aus und zeigt sie dir an. Keine dieser Informationen wird irgendwohin hochgeladen.
 
 ## Kein Konto
 
-Es gibt kein eigenes Konto, und nichts in der App braucht eines. „Diese App anpassen“ bietet eine dezente Anmeldung an, die nur Ihre suiteweiten Einstellungen wie Farbschema und Sprache mitbringt; nichts über Ihre Geräte wird damit verknüpft.
+Es gibt kein eigenes Konto, und nichts in der App braucht eines. „Diese App anpassen“ bietet eine dezente Anmeldung an, die nur deine suiteweiten Einstellungen wie Farbschema und Sprache mitbringt; nichts über deine Geräte wird damit verknüpft.
 
 ## Was die App sendet
 
-Die App sendet nichts, um gezählt zu werden: Es gibt keine Nutzerzählung und keine Zählung der Öffnungen, und sie speichert keine Nummer, die diesen Computer kennzeichnet. Das Menü kann die Liste der letzten Änderungen an der App laden. Diese Anfrage enthält nichts über Ihre USB-Geräte, Ihren Akku oder Ihre Dateien.
+Die App sendet nichts, um gezählt zu werden: Es gibt keine Nutzerzählung und keine Zählung der Öffnungen, und sie speichert keine Nummer, die diesen Computer kennzeichnet. Das Menü kann die Liste der letzten Änderungen an der App laden. Diese Anfrage enthält nichts über deine USB-Geräte, deinen Akku oder deine Dateien.
 
-## Was auf Ihrem Computer gespeichert wird
+## Was auf deinem Computer gespeichert wird
 
-Die App merkt sich, welche Geräte Sie ausgeblendet und welche eingebauten Geräte Sie eingeblendet haben, damit die Liste beim nächsten Mal gleich aussieht. Das speichert die App auf diesem Computer und nirgendwo sonst.
+Die App merkt sich, welche Geräte du ausgeblendet und welche eingebauten Geräte du eingeblendet hast, damit die Liste beim nächsten Mal gleich aussieht. Das speichert die App auf diesem Computer und nirgendwo sonst.
 
-## Was die App mit Ihren Geräten macht
+## Was die App mit deinen Geräten macht
 
-Sie liest nur. Um den Namen eines Geräts zu erfahren, öffnet die App es kurz, fragt Name, Hersteller und Seriennummer ab und schließt es wieder. Sie ändert keine Einstellungen an Ihren Geräten, schreibt nicht darauf und sieht sich keine Dateien auf einem Laufwerk an.
+Sie liest nur. Um den Namen eines Geräts zu erfahren, öffnet die App es kurz, fragt Name, Hersteller und Seriennummer ab und schließt es wieder. Sie ändert keine Einstellungen an deinen Geräten, schreibt nicht darauf und sieht sich keine Dateien auf einem Laufwerk an.
 
 ## Wie die App aufgebaut ist
 
-Der Teil der App, der mit der USB-Hardware kommuniziert, ist von dem Teil getrennt, der das Fenster darstellt. Das Fenster selbst hat keinen direkten Zugriff auf Ihr System; es erhält nur die fertige Geräteliste. Die App ist Open Source, sodass jeder genau prüfen kann, was sie tut.`,
+Der Teil der App, der mit der USB-Hardware kommuniziert, ist von dem Teil getrennt, der das Fenster darstellt. Das Fenster selbst hat keinen direkten Zugriff auf dein System; es erhält nur die fertige Geräteliste. Die App ist Open Source, sodass jeder genau prüfen kann, was sie tut.`,
   },
 ]
 
