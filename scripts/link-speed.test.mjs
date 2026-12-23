@@ -209,6 +209,18 @@ test('Windows: identical devices are told apart by port path and address', () =>
   assert.deepEqual(rates([device(1, 7, [3, 2])], reading), [null], 'that port, but not that connection')
 })
 
+// libusb goes on listing a device as it was before it dropped off.
+test('Windows: a device that came back is still known, when it is the only one of its model', () => {
+  const listed = device(1, 26, [2])
+  assert.deepEqual(rates([listed], hubs(port('2', 27, { flags: AT_SUPER }))), ['5 Gbps'], 'a new address')
+  assert.deepEqual(rates([listed], hubs(port('14', 27, { bcdUSB: 0x0210 }))), ['480 Mbps'], 'through a USB 2 cable')
+  assert.deepEqual(rates([listed], hubs(port('2', 27, { speed: 9 }))), [null], 'no speed we understand')
+  assert.deepEqual(rates([listed], hubs()), [null], 'gone')
+  assert.deepEqual(rates([listed], hubs(port('2', 27), 'unread 5')), [null], 'another could be on the unread port')
+  assert.deepEqual(rates([listed], hubs(port('2', 27), port('4', 9))), [null], 'two connected, one listed')
+  assert.deepEqual(rates([listed, device(1, 9, [4])], hubs(port('2', 27))), [null, null], 'two listed, one connected')
+})
+
 test('Windows: the same device on the same port of two controllers', () => {
   const twins = [device(1, 1, [1]), device(2, 1, [1])]
   const fast = port('1', 1, { flags: AT_SUPER })

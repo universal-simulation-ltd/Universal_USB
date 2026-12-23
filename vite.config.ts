@@ -18,7 +18,8 @@ import pkg from './package.json' with { type: 'json' }
 export default defineConfig(({ mode }) => ({
   base: mode === 'desktop' ? './' : '/',
   define: {
-    __APP_VERSION__: JSON.stringify(pkg.version)
+    // Versions are two-part (0.2); npm needs the third number, people don't.
+    __APP_VERSION__: JSON.stringify(pkg.version.replace(/^(\d+\.\d+)\.0$/, '$1'))
   },
   plugins: [react(), tailwindcss()]
 }))

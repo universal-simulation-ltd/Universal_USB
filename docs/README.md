@@ -25,7 +25,7 @@ whether a cable carries data. Everything runs locally; nothing is uploaded.
 - **Naming:** display name is *Universal USB Detector*; folder/package/repo
   stay `universal-usb` for infra continuity.
 
-MIT licensed — free and open source, like all Universal Apps.
+AGPL-3.0-or-later — free and open source, like all Universal Apps.
 
 ## Suite context
 

@@ -352,6 +352,20 @@ function fits(device, link) {
   )
 }
 
+// Windows only: the one link of a model this computer has one of.
+//
+// ⚠️ libusb keeps a device's first address, port and descriptor for as long as
+// anything still holds that device, so one that dropped off and came back (put
+// back in the same port, or through another cable) can be listed as it was
+// before, and fits() finds nothing. With one of that model in each list, and
+// every port read, there is nothing else the link could belong to.
+function onlyOne(device, devices, reading) {
+  const same = (a, b) => a.idVendor === b.idVendor && a.idProduct === b.idProduct
+  const links = reading.links.filter((link) => same(link, device.deviceDescriptor))
+  if (links.length !== 1 || links[0].ports === undefined || reading.unread.length) return null
+  return devices.filter((other) => same(other.deviceDescriptor, links[0])).length === 1 ? links[0] : null
+}
+
 // node-usb devices -> their links, for the devices that are certain.
 //
 // macOS and Linux give the bus, so at most one link fits. Windows does not: the
@@ -362,6 +376,11 @@ function matchLinks(devices, reading) {
   const matched = new Map()
   if (!reading) return matched
   for (const device of devices) {
+    const only = onlyOne(device, devices, reading)
+    if (only) {
+      if (only.bps) matched.set(device, only)
+      continue
+    }
     const links = reading.links.filter((link) => fits(device, link))
     if (!links.length || !links[0].bps) continue
     if (links.some((l) => l.bps !== links[0].bps || l.orMore !== links[0].orMore)) continue
