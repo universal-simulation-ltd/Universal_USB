@@ -125,7 +125,8 @@ test('Linux: sysfs, with interfaces skipped and a vanished device left out', asy
     await add('1-4', { busnum: 1, devnum: 6, ...stick, speed: 1.5 })
     await add('1-5', { busnum: 1, devnum: 7, ...stick, speed: 'unknown' })
     await add('1-6', { busnum: 1 })
-    await add('1-3.2:1.0', { bInterfaceClass: '08' })
+    // Windows allows no colon in a file name, so there the interface is left out.
+    if (process.platform !== 'win32') await add('1-3.2:1.0', { bInterfaceClass: '08' })
     const reading = await readLinux(root)
     assert.equal(reading.links.length, 5)
     assert.deepEqual(
