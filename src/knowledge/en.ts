@@ -24,7 +24,7 @@ Newer standards such as USB4 go faster still.
 
 A device reports which USB version it was built for. The speed it actually runs at is agreed when it is plugged in, and it can only be as fast as the slowest part of the chain: the device, the cable, any hub, and the port on your computer. A USB 3 stick in a USB 2 port, or through a USB 2 cable, runs at USB 2 speed.
 
-That is why Universal USB Detector shows both: the version the device declares, and the speed it negotiated with your computer.
+That is why Universal USB Detector shows both: the version the device declares and, when your computer reports it, the speed the two agreed.
 
 ## Plug shape is not the same as speed
 
@@ -96,7 +96,7 @@ Once you find one, it is worth labelling it so it does not catch you out again.`
 ## What each figure means
 
 - **USB version** — the version the device says it was built for.
-- **Speed** — the speed your computer negotiated with the device. On some systems, particularly Windows, the live speed is not available; the app then shows the most the device's USB version allows, marked "up to", rather than pretending it measured it.
+- **Speed** — the speed your computer negotiated with the device, so a fast device in a slow port shows the slower speed. If that cannot be read with certainty, the app shows the most the device's USB version allows, or a lower limit the device itself lists, marked "up to", rather than pretending it measured it. On Windows the app cannot tell 10 and 20 Gbps apart, so both are shown as 10 Gbps or more.
 - **Role** — what kind of device it is, such as storage, keyboard or mouse, camera, audio or hub, from the standard class codes the device declares. A device can have more than one.
 - **Requested power** — the most current the device asks for, shown in milliamps and in watts at 5 volts.
 - **Maker, product and serial number** — the device's own name for itself. These are best-effort: on Windows they are often blank for devices the system has already claimed with its own driver.

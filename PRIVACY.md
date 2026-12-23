@@ -12,9 +12,10 @@ no advertising.
 
 ## What the app reads
 
-All of this happens in the app's main process, on your machine, through
-[node-usb](https://github.com/node-usb/node-usb) (libusb). The code is
-[`electron/main.cjs`](electron/main.cjs).
+All of this happens in the app's main process, on your machine, mostly
+through [node-usb](https://github.com/node-usb/node-usb) (libusb). The code is
+[`electron/main.cjs`](electron/main.cjs) and
+[`electron/linkSpeed.cjs`](electron/linkSpeed.cjs).
 
 | What | Where it comes from |
 |---|---|
@@ -22,6 +23,7 @@ All of this happens in the app's main process, on your machine, through
 | The device's name, maker and serial number | the device's string descriptors, read by briefly opening the device and closing it again. If your system doesn't allow that (common on Windows), these stay blank |
 | Whether a USB 3 device can go faster than 5 Gbps | the device's BOS descriptor, read the same way |
 | Which bus and port it is on | libusb |
+| The speed each device is running at | your system's own record of its USB devices: `ioreg` on macOS, `/sys/bus/usb/devices` on Linux, and on Windows the USB hub driver, asked through PowerShell |
 | Charging and power status | Electron's power monitor; on Windows, also the battery status Windows reports through PowerShell (charging, charge rate, voltage, percentage) |
 
 **It only reads.** It doesn't change settings on your devices, write to them,

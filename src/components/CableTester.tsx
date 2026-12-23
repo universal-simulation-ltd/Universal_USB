@@ -21,6 +21,9 @@ export default function CableTester({
 }) {
   const [phase, setPhase] = useState<Phase>('waiting')
   const [found, setFound] = useState<UsbDevice | null>(null)
+  // Whether the detected device is still the same connection. Plugged in again,
+  // perhaps with another cable, it can come back with the same key and id.
+  const connected = useRef(false)
   // Devices present when the test (re)started — anything beyond this set is what
   // the user just plugged in through the cable.
   const startKeys = useRef<Set<string>>(new Set(devices.map((d) => d.key)))
@@ -43,10 +46,20 @@ export default function CableTester({
       devices.find((d) => !startKeys.current.has(d.key) && !d.isHub) ??
       devices.find((d) => !startKeys.current.has(d.key))
     if (fresh) {
+      connected.current = true
       setFound(fresh)
       setPhase('detected')
     }
   }, [devices, phase])
+
+  // Its real speed can arrive a moment after the device does, in a later
+  // snapshot. The result keeps the last real one, also once it is unplugged.
+  useEffect(() => {
+    if (phase !== 'detected' || !found || !connected.current) return
+    const now = devices.find((d) => d.key === found.key && d.id === found.id)
+    if (!now) connected.current = false
+    else if (!now.speedEstimated) setFound(now)
+  }, [devices, phase, found])
 
   function restart() {
     startKeys.current = new Set(devices.map((d) => d.key))
@@ -188,7 +201,8 @@ export default function CableTester({
                 </p>
                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                   Detected <strong>{found.product || `${found.vendorId}:${found.productId}`}</strong>
-                  {found.speedRate ? ` — ${found.usbVersion}, ${found.speedRate}` : ` — ${found.usbVersion}`}.
+                  {' '}({found.usbVersion}
+                  {found.speedRate && `, ${found.speedEstimated ? 'up to ' : ''}${found.speedRate}`}).
                 </p>
               </div>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">

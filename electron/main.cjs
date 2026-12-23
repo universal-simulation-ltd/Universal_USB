@@ -3,6 +3,7 @@ const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { installBrowserSignIn, installHubHandoff } = require('@unisim/sdk/electron')
 const { execFile } = require('node:child_process')
+const { describeLink, matchLinks, readLinkSpeeds } = require('./linkSpeed.cjs')
 
 // Set by `npm run electron:dev` to load the live Vite dev server. When unset
 // (the packaged app), we load the built bundle from disk over `file://`.
@@ -46,36 +47,19 @@ function decodeUsbVersion(bcdUSB) {
   return { label: `USB ${major}.${minor}`, generation: `USB ${major}` }
 }
 
-// libusb reports the negotiated link speed as an enum — but ⚠️ node-usb 2.x
-// does not expose it (there is no `device.speed`), so in practice `speed` is
-// always undefined and every rate is the estimate below: the theoretical
-// maximum implied by the descriptor's USB version, flagged `estimated` so the
-// UI says "up to" rather than pretending it measured the live rate. The cases
-// above the default stay for the day the binding grows the field.
-// refineSuperSpeed() then narrows a USB 3 estimate from the device's own BOS
+// The fallback speed: the theoretical maximum implied by the descriptor's USB
+// version, flagged `estimated` so the UI says "up to" rather than pretending it
+// is what the device runs at. The real, negotiated speed comes from the
+// operating system (linkSpeed.cjs) and replaces this when it can be read.
+// refineSuperSpeed() narrows a USB 3 estimate from the device's own BOS
 // capabilities where it can.
-function decodeSpeed(speed, bcdUSB) {
-  switch (speed) {
-    case 1:
-      return { label: 'Low Speed', rate: '1.5 Mbps', estimated: false }
-    case 2:
-      return { label: 'Full Speed', rate: '12 Mbps', estimated: false }
-    case 3:
-      return { label: 'High Speed', rate: '480 Mbps', estimated: false }
-    case 4:
-      return { label: 'SuperSpeed', rate: '5 Gbps', estimated: false }
-    case 5:
-      return { label: 'SuperSpeed+', rate: '10 Gbps', estimated: false }
-    default: {
-      // Unknown live speed — estimate the ceiling from the USB version.
-      if (bcdUSB >= 0x0320) return { label: 'up to SuperSpeed+', rate: '20 Gbps', estimated: true }
-      if (bcdUSB >= 0x0310) return { label: 'up to SuperSpeed+', rate: '10 Gbps', estimated: true }
-      if (bcdUSB >= 0x0300) return { label: 'up to SuperSpeed', rate: '5 Gbps', estimated: true }
-      if (bcdUSB >= 0x0200) return { label: 'up to High Speed', rate: '480 Mbps', estimated: true }
-      if (bcdUSB >= 0x0110) return { label: 'up to Full Speed', rate: '12 Mbps', estimated: true }
-      return { label: 'Unknown', rate: null, estimated: true }
-    }
-  }
+function estimateSpeed(bcdUSB) {
+  if (bcdUSB >= 0x0320) return { label: 'up to SuperSpeed+', rate: '20 Gbps', estimated: true }
+  if (bcdUSB >= 0x0310) return { label: 'up to SuperSpeed+', rate: '10 Gbps', estimated: true }
+  if (bcdUSB >= 0x0300) return { label: 'up to SuperSpeed', rate: '5 Gbps', estimated: true }
+  if (bcdUSB >= 0x0200) return { label: 'up to High Speed', rate: '480 Mbps', estimated: true }
+  if (bcdUSB >= 0x0110) return { label: 'up to Full Speed', rate: '12 Mbps', estimated: true }
+  return { label: 'Unknown', rate: null, estimated: true }
 }
 
 // BOS device-capability types (USB 3.2 spec, table 9-14).
@@ -88,7 +72,7 @@ const CAP_SUPERSPEED_PLUS = 0x0a
 // say so with a SuperSpeedPlus capability in its BOS descriptor; one that lists
 // only the SuperSpeed capability tops out at 5 Gbps.
 function refineSuperSpeed(speed, bcdUSB, bos) {
-  if (!speed.estimated || bcdUSB < 0x0300 || !bos || !Array.isArray(bos.capabilities)) return speed
+  if (bcdUSB < 0x0300 || !bos || !Array.isArray(bos.capabilities)) return speed
   const types = new Set(bos.capabilities.map((c) => c.bDevCapabilityType))
   if (types.has(CAP_SUPERSPEED_PLUS)) return { ...speed, basis: 'capabilities' }
   if (types.has(CAP_SUPERSPEED)) {
@@ -164,7 +148,7 @@ function readString(device, index) {
 async function snapshotDevice(device) {
   const d = device.deviceDescriptor
   const version = decodeUsbVersion(d.bcdUSB)
-  let speed = decodeSpeed(device.speed, d.bcdUSB)
+  let speed = estimateSpeed(d.bcdUSB)
 
   // bMaxPower is the current the device REQUESTS in its config descriptor.
   // Units are 2 mA for USB 2.x configs and 8 mA for SuperSpeed (USB 3+) ones.
@@ -273,10 +257,14 @@ async function enumerateNow() {
   } catch (err) {
     return { error: err.message || String(err), devices: [] }
   }
+  const speeds = startSpeedReading(list)
   const devices = []
+  const usbDevices = new Map() // snapshot -> the node-usb device it describes
   for (const device of list) {
     try {
-      devices.push(await snapshotDevice(device))
+      const dev = await snapshotDevice(device)
+      devices.push(dev)
+      usbDevices.set(dev, device)
     } catch (err) {
       console.error('Failed to read a device:', err)
     }
@@ -300,7 +288,46 @@ async function enumerateNow() {
 
   // Hubs last — the physical devices the user cares about float to the top.
   devices.sort((a, b) => Number(a.isHub) - Number(b.isHub))
-  return { error: null, devices }
+  const snapshot = () => ({
+    error: null,
+    devices: devices.map((dev) => {
+      const link = links.get(usbDevices.get(dev))
+      return link ? { ...dev, ...describeLink(link) } : dev
+    })
+  })
+  if (SPEED_READING_IS_SLOW) speeds.then((changed) => changed && send(snapshot()))
+  else await speeds
+  return snapshot()
+}
+
+// The real speeds, by node-usb device, from the latest reading. A device object
+// stands for one connection (plugged in again, a device gets a new one), so
+// until the next reading lands these stay true for the devices still here.
+let links = new Map()
+
+// Asking Windows means starting PowerShell, a second or two, so there the list
+// goes out at once and again when the speeds arrive. macOS and Linux answer in
+// milliseconds, and the list waits for them.
+const SPEED_READING_IS_SLOW = process.platform === 'win32'
+
+let scanCount = 0
+let lastReading = Promise.resolve()
+
+// One reading per scan (a plug, an unplug, a Rescan; nothing polls), and one at
+// a time. Resolves to whether `links` was replaced: a reading that a newer scan
+// has overtaken is dropped, or never started. A failed one leaves no links, so
+// every card goes back to its estimate.
+function startSpeedReading(list) {
+  const scan = ++scanCount
+  links = new Map([...links].filter(([device]) => list.includes(device)))
+  lastReading = lastReading.then(async () => {
+    if (scan !== scanCount) return false
+    const reading = await readLinkSpeeds()
+    if (scan !== scanCount) return false
+    links = matchLinks(list, reading)
+    return true
+  })
+  return lastReading
 }
 
 // Device-key sets for the "recent" diff. prevKeys = the previous scan; recentKeys
@@ -316,11 +343,14 @@ function schedulePush() {
   pushTimer = setTimeout(async () => {
     pushTimer = null
     if (!mainWindow) return
-    const snapshot = await enumerate()
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('usb-devices', snapshot)
-    }
+    send(await enumerate())
   }, 150)
+}
+
+function send(snapshot) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('usb-devices', snapshot)
+  }
 }
 
 // ---------------------------------------------------------------------------

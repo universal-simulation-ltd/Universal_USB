@@ -24,7 +24,7 @@ Padrões mais recentes, como o USB4, são ainda mais rápidos.
 
 Um dispositivo informa para qual versão do USB ele foi fabricado. A velocidade em que ele realmente funciona é definida quando ele é conectado, e só pode ser tão alta quanto a da parte mais lenta da cadeia: o dispositivo, o cabo, qualquer hub e a porta do seu computador. Um pendrive USB 3 em uma porta USB 2, ou ligado por um cabo USB 2, funciona na velocidade do USB 2.
 
-É por isso que o Universal USB Detector mostra as duas coisas: a versão que o dispositivo declara e a velocidade que ele negociou com o seu computador.
+É por isso que o Universal USB Detector mostra as duas coisas: a versão que o dispositivo declara e, quando o seu computador a informa, a velocidade negociada entre os dois.
 
 ## Formato do plugue não é o mesmo que velocidade
 
@@ -96,7 +96,7 @@ Quando encontrar um, vale a pena identificá-lo com uma etiqueta para não ser p
 ## O que cada valor significa
 
 - **Versão do USB** — a versão para a qual o dispositivo diz ter sido fabricado.
-- **Velocidade** — a velocidade que o seu computador negociou com o dispositivo. Em alguns sistemas, principalmente no Windows, a velocidade real não está disponível; nesse caso, o aplicativo mostra o máximo que a versão do USB do dispositivo permite, marcado como "até", em vez de fingir que mediu.
+- **Velocidade** — a velocidade que o seu computador negociou com o dispositivo, então um dispositivo rápido em uma porta lenta mostra a velocidade mais baixa. Se ela não puder ser lida com certeza, o aplicativo mostra o máximo que a versão do USB do dispositivo permite, ou um limite menor que o próprio dispositivo informa, marcado como "até", em vez de fingir que mediu. No Windows, o aplicativo não consegue diferenciar 10 de 20 Gbps, então nele as duas aparecem como 10 Gbps ou mais.
 - **Função** — o tipo de dispositivo, como armazenamento, teclado ou mouse, câmera, áudio ou hub, com base nos códigos de classe padrão que o dispositivo declara. Um dispositivo pode ter mais de uma.
 - **Energia solicitada** — a corrente máxima que o dispositivo pede, mostrada em miliamperes e em watts a 5 volts.
 - **Fabricante, produto e número de série** — o nome que o próprio dispositivo usa para si. Esses dados são obtidos na medida do possível: no Windows, muitas vezes ficam em branco para dispositivos que o sistema já assumiu com o próprio driver.

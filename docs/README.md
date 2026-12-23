@@ -3,10 +3,10 @@
 ## What this repo is
 
 Universal USB Detector is a **desktop app**: plug in a USB device and
-instantly see what it is — USB version, negotiated speed, requested power,
-role (HID / storage / hub…) and vendor — with live plug/unplug detection and a
-guided "test a cable" flow that empirically proves whether a cable carries
-data. Everything runs locally; nothing is uploaded.
+instantly see what it is — USB version, real speed (when the system reports
+it), requested power, role (HID / storage / hub…) and vendor — with live
+plug/unplug detection and a guided "test a cable" flow that empirically proves
+whether a cable carries data. Everything runs locally; nothing is uploaded.
 
 - **Download page:** [opensource.unisim.co.uk/usb](https://opensource.unisim.co.uk/usb)
   — a static page served by the `opensource-portal` Worker (unlike the
@@ -15,7 +15,8 @@ data. Everything runs locally; nothing is uploaded.
   warning is disclosed on the download page.
 - **Architecture:** an Electron main process (`electron/main.cjs`) is the only
   place with native access — it uses `node-usb` (libusb) to enumerate devices,
-  decode descriptors, and listen for attach/detach, pushing snapshots to a
+  asks the operating system for link speeds (`electron/linkSpeed.cjs`),
+  decodes descriptors, and listens for attach/detach, pushing snapshots to a
   fully sandboxed React + Vite + Tailwind renderer (`src/`) over the
   `preload.cjs` IPC bridge.
 - **`web-demo/webusb-demo.html`** — a standalone browser-only WebUSB "try it"

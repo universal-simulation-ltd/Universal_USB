@@ -215,9 +215,9 @@ export default function App() {
               See what your USB device really is
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Plug something in to see its USB version, its real speed, the power it asks for and what
-              kind of device it is — or test whether a cable carries data or only charges. Nothing
-              leaves your computer.
+              Plug something in to see its USB version, its real speed when your computer reports it,
+              the power it asks for and what kind of device it is. Or test whether a cable carries data
+              or only charges. Nothing leaves your computer.
             </p>
           </div>
           <div className="flex gap-2">

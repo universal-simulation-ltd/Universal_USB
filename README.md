@@ -1,8 +1,8 @@
 # Universal USB Detector
 
-Plug in a USB device and instantly see what it is — **USB version, negotiated
-speed, requested power, role and vendor** — with live plug/unplug detection.
-Everything runs locally; nothing is uploaded.
+Plug in a USB device and instantly see what it is — **USB version, real speed
+(when the system reports it), requested power, role and vendor** — with live
+plug/unplug detection. Everything runs locally; nothing is uploaded.
 
 Part of the [UNI·SIM Universal Apps](https://opensource.unisim.co.uk) — free and
 open source (AGPL-3.0).
@@ -12,7 +12,8 @@ open source (AGPL-3.0).
 | Field | Source | Notes |
 | --- | --- | --- |
 | USB 2 vs 3 / version | device descriptor `bcdUSB` | reliable |
-| Negotiated speed | libusb link speed | Low/Full/High = USB 2, SuperSpeed(+) = USB 3 |
+| Real speed | the operating system: `ioreg` (macOS), `/sys/bus/usb` (Linux), the USB hub driver (Windows) | the negotiated link speed, so a fast device in a slow port or cable shows the slower speed. On Windows the app can't tell 10 from 20 Gbps and shows "10 Gbps or more" |
+| Estimated speed | `bcdUSB` and the BOS capabilities | shown, marked "up to", whenever the real speed can't be read or can't be tied to one device with certainty |
 | Role (HID / storage / hub…) | interface class codes | per-interface |
 | Requested power | config descriptor `bMaxPower` | what the device **asks for** (mA → W @ 5 V) |
 | Data vs power-only | enumeration | anything that appears has working data lines; a charge-only cable never enumerates |
@@ -39,6 +40,9 @@ open source (AGPL-3.0).
   Uses [`node-usb`](https://github.com/node-usb/node-usb) (libusb) to enumerate
   devices, decode descriptors, and listen for `attach`/`detach`. Pushes plain
   device snapshots to the renderer over the `preload.cjs` IPC bridge.
+- **`electron/linkSpeed.cjs`** — asks the operating system for each device's
+  negotiated speed, which node-usb doesn't expose, and matches the answers to
+  the right devices.
 - **`web-demo/webusb-demo.html`** — a standalone WebUSB "try it" widget for the
   marketing/download page. Browser-only, per-device permission, identifies a
   device but can't read speed/power (that's the desktop app's pitch).

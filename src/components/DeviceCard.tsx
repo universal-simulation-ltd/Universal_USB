@@ -91,7 +91,7 @@ export default function DeviceCard({
           hint={
             device.speedEstimated
               ? `${device.speedLabel} (${device.speedBasis === 'capabilities' ? 'max the device supports' : 'max for version'})`
-              : device.speedLabel
+              : `${device.speedLabel} (real speed)`
           }
         />
         <Spec label="USB version" value={device.usbVersion} hint="from device descriptor" />

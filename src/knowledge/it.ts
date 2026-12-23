@@ -24,7 +24,7 @@ Gli standard più recenti, come USB4, sono ancora più veloci.
 
 Un dispositivo dichiara per quale versione dell'USB è stato progettato. La velocità a cui funziona davvero viene concordata quando lo colleghi, e non può superare quella dell'elemento più lento della catena: il dispositivo, il cavo, un eventuale hub e la porta del tuo computer. Una chiavetta USB 3 in una porta USB 2, o collegata con un cavo USB 2, funziona a velocità USB 2.
 
-Ecco perché Universal USB Detector mostra entrambe: la versione dichiarata dal dispositivo e la velocità che ha negoziato con il tuo computer.
+Ecco perché Universal USB Detector mostra entrambe: la versione dichiarata dal dispositivo e, quando il tuo computer la comunica, la velocità negoziata tra i due.
 
 ## La forma della spina non coincide con la velocità
 
@@ -96,7 +96,7 @@ Quando ne trovi uno, conviene etichettarlo così non ti trarrà più in inganno.
 ## Che cosa significa ogni valore
 
 - **Versione USB** — la versione per cui il dispositivo dichiara di essere stato progettato.
-- **Velocità** — la velocità che il computer ha negoziato con il dispositivo. Su alcuni sistemi, in particolare Windows, la velocità effettiva non è disponibile; in quel caso l'app mostra il massimo consentito dalla versione USB del dispositivo, indicato con «fino a», invece di fingere di averla misurata.
+- **Velocità** — la velocità che il computer ha negoziato con il dispositivo, quindi un dispositivo veloce in una porta lenta mostra la velocità più bassa. Se non può essere letta con certezza, l'app mostra il massimo consentito dalla versione USB del dispositivo, o un limite inferiore dichiarato dal dispositivo stesso, indicato con «fino a», invece di fingere di averla misurata. Su Windows l'app non può distinguere tra 10 e 20 Gbps, quindi lì entrambe sono mostrate come 10 Gbps o più.
 - **Ruolo** — che tipo di dispositivo è, ad esempio archiviazione, tastiera o mouse, fotocamera, audio o hub, in base ai codici di classe standard dichiarati dal dispositivo. Un dispositivo può averne più di uno.
 - **Potenza richiesta** — la corrente massima richiesta dal dispositivo, mostrata in milliampere e in watt a 5 volt.
 - **Produttore, prodotto e numero di serie** — il nome che il dispositivo dà a se stesso. Questi dati sono forniti nei limiti del possibile: su Windows spesso sono vuoti per i dispositivi che il sistema ha già preso in carico con un proprio driver.

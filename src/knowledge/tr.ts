@@ -24,7 +24,7 @@ USB4 gibi daha yeni standartlar bundan da hızlıdır.
 
 Bir cihaz, hangi USB sürümü için üretildiğini bildirir. Gerçekte çalıştığı hız ise takıldığında belirlenir ve zincirin en yavaş halkası kadar hızlı olabilir: cihaz, kablo, varsa hub ve bilgisayarınızdaki port. USB 2 portuna takılan ya da USB 2 kablosuyla bağlanan bir USB 3 bellek, USB 2 hızında çalışır.
 
-Universal USB Detector bu yüzden ikisini de gösterir: cihazın bildirdiği sürümü ve bilgisayarınızla anlaştığı hızı.
+Universal USB Detector bu yüzden ikisini de gösterir: cihazın bildirdiği sürümü ve bilgisayarınız bildirdiğinde ikisinin anlaştığı hızı.
 
 ## Fiş şekli, hızla aynı şey değildir
 
@@ -96,7 +96,7 @@ Böyle bir kablo bulduğunuzda, sizi bir daha şaşırtmaması için üzerine et
 ## Her değer ne anlama gelir
 
 - **USB sürümü** — cihazın, üretildiğini söylediği sürüm.
-- **Hız** — bilgisayarınızın cihazla anlaştığı hız. Bazı sistemlerde, özellikle Windows'ta, anlık hız bilgisi alınamaz; uygulama bu durumda hızı ölçmüş gibi davranmak yerine cihazın USB sürümünün izin verdiği en yüksek değeri "en fazla" ibaresiyle gösterir.
+- **Hız** — bilgisayarınızın cihazla anlaştığı hız; bu yüzden yavaş bir porttaki hızlı bir cihaz daha düşük olan hızı gösterir. Bu hız kesin olarak okunamazsa uygulama, ölçmüş gibi davranmak yerine cihazın USB sürümünün izin verdiği en yüksek değeri veya cihazın kendisinin bildirdiği daha düşük sınırı "en fazla" ibaresiyle gösterir. Uygulama, Windows'ta 10 Gbps ile 20 Gbps hızını birbirinden ayıramaz; bu nedenle orada ikisi de 10 Gbps veya üzeri olarak gösterilir.
 - **Rol** — cihazın türü; örneğin depolama, klavye veya fare, kamera, ses ya da hub. Bu bilgi cihazın bildirdiği standart sınıf kodlarından gelir. Bir cihazın birden fazla rolü olabilir.
 - **İstenen güç** — cihazın istediği en yüksek akım; miliamper ve 5 voltta watt olarak gösterilir.
 - **Üretici, ürün ve seri numarası** — cihazın kendine verdiği ad. Bunlar elden geldiğince okunur: Windows'ta, sistemin kendi sürücüsüyle zaten sahiplendiği cihazlar için çoğu zaman boştur.

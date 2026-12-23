@@ -24,7 +24,7 @@ Neuere Standards wie USB4 sind noch schneller.
 
 Ein Gerät meldet, für welche USB-Version es gebaut wurde. Die Geschwindigkeit, mit der es tatsächlich läuft, wird beim Einstecken ausgehandelt und kann nur so hoch sein wie die des langsamsten Glieds der Kette: das Gerät, das Kabel, ein etwaiger Hub und der Anschluss an Ihrem Computer. Ein USB-3-Stick an einem USB-2-Anschluss oder über ein USB-2-Kabel läuft mit USB-2-Geschwindigkeit.
 
-Deshalb zeigt Universal USB Detector beides an: die Version, die das Gerät angibt, und die Geschwindigkeit, die es mit Ihrem Computer ausgehandelt hat.
+Deshalb zeigt Universal USB Detector beides an: die Version, die das Gerät angibt, und, sofern Ihr Computer sie meldet, die Geschwindigkeit, die beide ausgehandelt haben.
 
 ## Steckerform ist nicht gleich Geschwindigkeit
 
@@ -96,7 +96,7 @@ Wenn Sie eines gefunden haben, lohnt es sich, es zu beschriften, damit es Sie ni
 ## Was die einzelnen Werte bedeuten
 
 - **USB-Version** — die Version, für die das Gerät nach eigener Angabe gebaut wurde.
-- **Geschwindigkeit** — die Geschwindigkeit, die Ihr Computer mit dem Gerät ausgehandelt hat. Auf manchen Systemen, vor allem unter Windows, ist die tatsächliche Geschwindigkeit nicht verfügbar; die App zeigt dann das Maximum, das die USB-Version des Geräts erlaubt, mit dem Zusatz „bis zu“, statt so zu tun, als hätte sie es gemessen.
+- **Geschwindigkeit** — die Geschwindigkeit, die Ihr Computer mit dem Gerät ausgehandelt hat; ein schnelles Gerät an einem langsamen Anschluss zeigt also die niedrigere Geschwindigkeit. Lässt sie sich nicht sicher auslesen, zeigt die App das Maximum, das die USB-Version des Geräts erlaubt, oder eine niedrigere Grenze, die das Gerät selbst angibt, mit dem Zusatz „bis zu“, statt so zu tun, als hätte sie es gemessen. Unter Windows kann die App 10 und 20 Gbit/s nicht unterscheiden, daher wird dort beides als 10 Gbit/s oder mehr angezeigt.
 - **Funktion** — welche Art von Gerät es ist, etwa Speicher, Tastatur oder Maus, Kamera, Audio oder Hub, anhand der Standard-Klassencodes, die das Gerät angibt. Ein Gerät kann mehrere haben.
 - **Angeforderte Leistung** — die höchste Stromstärke, die das Gerät anfordert, angezeigt in Milliampere und in Watt bei 5 Volt.
 - **Hersteller, Produkt und Seriennummer** — der Name, den sich das Gerät selbst gibt. Diese Angaben sind ohne Gewähr: Unter Windows sind sie oft leer bei Geräten, die das System bereits mit einem eigenen Treiber belegt hat.

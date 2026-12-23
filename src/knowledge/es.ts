@@ -24,7 +24,7 @@ Los estándares más recientes, como USB4, son aún más rápidos.
 
 Un dispositivo indica para qué versión de USB se fabricó. La velocidad a la que funciona realmente se acuerda al conectarlo, y solo puede ser tan rápida como la parte más lenta de la cadena: el dispositivo, el cable, cualquier concentrador y el puerto de su ordenador. Una memoria USB 3 en un puerto USB 2, o a través de un cable USB 2, funciona a velocidad de USB 2.
 
-Por eso Universal USB Detector muestra ambas cosas: la versión que declara el dispositivo y la velocidad que ha negociado con su ordenador.
+Por eso Universal USB Detector muestra ambas cosas: la versión que declara el dispositivo y, cuando su ordenador la comunica, la velocidad que ambos han negociado.
 
 ## La forma del conector no es lo mismo que la velocidad
 
@@ -96,7 +96,7 @@ Cuando encuentre uno, merece la pena etiquetarlo para que no vuelva a pillarle d
 ## Qué significa cada dato
 
 - **Versión de USB** — la versión para la que el dispositivo dice haber sido fabricado.
-- **Velocidad** — la velocidad que su ordenador ha negociado con el dispositivo. En algunos sistemas, sobre todo en Windows, la velocidad real no está disponible; entonces la aplicación muestra el máximo que permite la versión USB del dispositivo, marcado como «hasta», en lugar de fingir que la ha medido.
+- **Velocidad** — la velocidad que su ordenador ha negociado con el dispositivo, así que un dispositivo rápido en un puerto lento muestra la velocidad más baja. Si no se puede leer con certeza, la aplicación muestra el máximo que permite la versión USB del dispositivo, o un límite inferior que indique el propio dispositivo, marcado como «hasta», en lugar de fingir que la ha medido. En Windows, la aplicación no puede distinguir entre 10 y 20 Gbps, así que allí ambas aparecen como 10 Gbps o más.
 - **Función** — qué tipo de dispositivo es, como almacenamiento, teclado o ratón, cámara, audio o concentrador, según los códigos de clase estándar que declara el dispositivo. Un dispositivo puede tener más de una.
 - **Potencia solicitada** — la corriente máxima que pide el dispositivo, en miliamperios y en vatios a 5 voltios.
 - **Fabricante, producto y número de serie** — el nombre que el propio dispositivo se da. Estos datos se obtienen en la medida de lo posible: en Windows suelen aparecer vacíos en los dispositivos que el sistema ya ha asumido con su propio controlador.

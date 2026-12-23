@@ -24,7 +24,7 @@ Normas mais recentes, como o USB4, são ainda mais rápidas.
 
 Um dispositivo indica para que versão do USB foi concebido. A velocidade a que realmente funciona é acordada quando é ligado, e só pode ser tão alta quanto a da parte mais lenta da cadeia: o dispositivo, o cabo, qualquer hub e a porta do seu computador. Uma pen USB 3 numa porta USB 2, ou ligada através de um cabo USB 2, funciona à velocidade do USB 2.
 
-É por isso que o Universal USB Detector mostra ambas: a versão que o dispositivo declara e a velocidade que negociou com o seu computador.
+É por isso que o Universal USB Detector mostra ambas: a versão que o dispositivo declara e, quando o seu computador a indica, a velocidade negociada entre os dois.
 
 ## Formato da ficha não é o mesmo que velocidade
 
@@ -96,7 +96,7 @@ Quando encontrar um, vale a pena identificá-lo com uma etiqueta para que não v
 ## O que significa cada valor
 
 - **Versão USB** — a versão para a qual o dispositivo diz ter sido concebido.
-- **Velocidade** — a velocidade que o seu computador negociou com o dispositivo. Em alguns sistemas, sobretudo no Windows, a velocidade real não está disponível; a aplicação mostra então o máximo que a versão USB do dispositivo permite, assinalado com "até", em vez de fingir que a mediu.
+- **Velocidade** — a velocidade que o seu computador negociou com o dispositivo, pelo que um dispositivo rápido numa porta lenta mostra a velocidade mais baixa. Se não puder ser lida com certeza, a aplicação mostra o máximo que a versão USB do dispositivo permite, ou um limite inferior que o próprio dispositivo indica, assinalado com "até", em vez de fingir que a mediu. No Windows, a aplicação não consegue distinguir 10 de 20 Gbps, pelo que aí ambas são mostradas como 10 Gbps ou mais.
 - **Função** — o tipo de dispositivo, como armazenamento, teclado ou rato, câmara, áudio ou hub, a partir dos códigos de classe normalizados que o dispositivo declara. Um dispositivo pode ter mais do que uma.
 - **Energia pedida** — a corrente máxima que o dispositivo pede, apresentada em miliamperes e em watts a 5 volts.
 - **Fabricante, produto e número de série** — o nome que o próprio dispositivo dá a si mesmo. São obtidos na medida do possível: no Windows ficam muitas vezes em branco para dispositivos que o sistema já assumiu com o seu próprio controlador.

@@ -5,11 +5,11 @@ import type { Source } from './types'
 //
 // Standards first, then guidance — and only sources for what the app really
 // does (checked against electron/main.cjs on 2026-09-29: node-usb over libusb
-// reads each device descriptor's bcdUSB, the negotiated speed enum, the
-// interface class codes and the configuration descriptor's bMaxPower in 2 mA
-// units, or 8 mA from USB 3; attach/detach events drive the list and the
-// cable test; Windows charging comes from WMI's BatteryStatus and
-// Win32_Battery via PowerShell; the renderer runs with contextIsolation on
+// reads each device descriptor's bcdUSB, the interface class codes and the
+// configuration descriptor's bMaxPower in 2 mA units, or 8 mA from USB 3;
+// attach/detach events drive the list and the cable test; Windows charging comes from WMI's BatteryStatus and
+// Win32_Battery via PowerShell; the negotiated speed comes from the operating
+// system, see electron/linkSpeed.cjs; the renderer runs with contextIsolation on
 // and nodeIntegration off). USB is an industry specification, not a research
 // result, so there is no founding paper to cite; the USB 1.0 (1996) text has
 // no official free copy left online, so USB 2.0, which defines Low, Full and
@@ -86,6 +86,12 @@ export const SOURCES: Record<string, Source[]> = {
       title: 'libusb-1.0 API reference: device handling and enumeration',
       publisher: 'libusb project',
       href: 'https://libusb.sourceforge.io/api-1.0/group__libusb__dev.html',
+    },
+    {
+      kind: 'guidance',
+      title: 'USB_NODE_CONNECTION_INFORMATION_EX_V2 structure',
+      publisher: 'Microsoft',
+      href: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbioctl/ns-usbioctl-_usb_node_connection_information_ex_v2',
     },
     {
       kind: 'guidance',

@@ -24,7 +24,7 @@ Les normes plus récentes comme l'USB4 vont encore plus vite.
 
 Un appareil indique la version de l'USB pour laquelle il a été conçu. La vitesse à laquelle il fonctionne réellement est négociée au moment du branchement, et elle ne peut pas dépasser celle du maillon le plus lent de la chaîne : l'appareil, le câble, un éventuel concentrateur et le port de votre ordinateur. Une clé USB 3 branchée sur un port USB 2, ou via un câble USB 2, fonctionne à la vitesse de l'USB 2.
 
-C'est pourquoi Universal USB Detector affiche les deux : la version déclarée par l'appareil et la vitesse qu'il a négociée avec votre ordinateur.
+C'est pourquoi Universal USB Detector affiche les deux : la version déclarée par l'appareil et, lorsque votre ordinateur l'indique, la vitesse négociée entre les deux.
 
 ## La forme de la prise n'est pas la vitesse
 
@@ -96,7 +96,7 @@ Lorsque vous en trouvez un, il vaut la peine de l'étiqueter pour qu'il ne vous 
 ## Ce que signifie chaque valeur
 
 - **Version USB** — la version pour laquelle l'appareil déclare avoir été conçu.
-- **Vitesse** — la vitesse que votre ordinateur a négociée avec l'appareil. Sur certains systèmes, en particulier Windows, la vitesse réelle n'est pas disponible ; l'application affiche alors le maximum permis par la version USB de l'appareil, précédé de « jusqu'à », plutôt que de prétendre l'avoir mesurée.
+- **Vitesse** — la vitesse que votre ordinateur a négociée avec l'appareil : un appareil rapide sur un port lent affiche donc la vitesse la plus basse. Si elle ne peut pas être lue avec certitude, l'application affiche le maximum permis par la version USB de l'appareil, ou une limite inférieure indiquée par l'appareil lui-même, avec la mention « jusqu'à », plutôt que de prétendre l'avoir mesurée. Sous Windows, l'application ne peut pas distinguer 10 et 20 Gbit/s : les deux y sont affichés comme 10 Gbit/s ou plus.
 - **Rôle** — le type d'appareil, par exemple stockage, clavier ou souris, caméra, audio ou concentrateur, d'après les codes de classe standard que l'appareil déclare. Un appareil peut en avoir plusieurs.
 - **Puissance demandée** — le courant maximal que l'appareil demande, affiché en milliampères et en watts à 5 volts.
 - **Fabricant, produit et numéro de série** — le nom que l'appareil se donne lui-même. Ces informations sont fournies au mieux : sous Windows, elles sont souvent vides pour les appareils que le système a déjà pris en charge avec son propre pilote.
