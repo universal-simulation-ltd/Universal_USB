@@ -1,9 +1,10 @@
-const { app, BrowserWindow, ipcMain, shell, powerMonitor } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, powerMonitor, screen } = require('electron')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { installBrowserSignIn, installHubHandoff } = require('@unisim/sdk/electron')
 const { execFile } = require('node:child_process')
 const { describeLink, matchLinks, readLinkSpeeds } = require('./linkSpeed.cjs')
+const { usableBounds, readState, writeState } = require('./windowState.cjs')
 
 // Set by `npm run electron:dev` to load the live Vite dev server. When unset
 // (the packaged app), we load the built bundle from disk over `file://`.
@@ -450,9 +451,12 @@ async function pushPower(force = false) {
 // ---------------------------------------------------------------------------
 
 function createWindow() {
+  const stateFile = path.join(app.getPath('userData'), 'window.json')
+  const saved = readState(stateFile)
   const win = new BrowserWindow({
     width: 1100,
     height: 820,
+    ...usableBounds(saved, screen.getAllDisplays()),
     minWidth: 640,
     minHeight: 480,
     backgroundColor: '#f1f5f9',
@@ -469,6 +473,8 @@ function createWindow() {
     }
   })
   mainWindow = win
+  if (saved?.maximized) win.maximize()
+  win.on('close', () => writeState(stateFile, { ...win.getNormalBounds(), maximized: win.isMaximized() }))
   win.on('closed', () => {
     if (powerTimer) clearInterval(powerTimer)
     powerTimer = null
