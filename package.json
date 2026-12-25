@@ -18,6 +18,7 @@
     "test:link-speed": "node --test scripts/link-speed.test.mjs",
     "test:informal-address": "node --test scripts/informal-address.test.mjs",
     "test:window-state": "node --test scripts/window-state.test.mjs",
+    "test:i18n": "node --experimental-strip-types --test scripts/i18n.test.mjs",
     "credits": "node ../scripts/gen-credits.mjs . --repo https://github.com/universal-simulation-ltd/Universal_USB",
     "electron": "electron .",
     "electron:dev": "cross-env ELECTRON_START_URL=http://localhost:5173 electron .",

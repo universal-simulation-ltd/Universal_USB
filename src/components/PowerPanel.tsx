@@ -1,20 +1,21 @@
 import type { PowerStatus } from '../types'
+import { useT } from '../lib/useT'
 
 // Charging & power, read from the OS battery stack — deliberately kept separate
 // from the USB device list because a charger never enumerates on the USB bus.
 export default function PowerPanel({ power }: { power: PowerStatus }) {
   const { acConnected, charging, chargeRateW, dischargeRateW, percent, voltageV, detailed } = power
 
+  const { t } = useT()
   const headline = charging
-    ? '🔌 Charging'
+    ? `🔌 ${t('charging')}`
     : acConnected
-      ? '🔌 Plugged in — not charging'
-      : '🔋 On battery'
+      ? `🔌 ${t('plugged')}`
+      : `🔋 ${t('onBattery')}`
 
   // The single most interesting number: watts into the battery while charging,
   // or watts out of it while running on battery.
   const rate = charging ? chargeRateW : !acConnected ? dischargeRateW : null
-  const rateLabel = charging ? 'into battery' : 'from battery'
 
   // A live reading from the battery stack: the suite's Viewfinder box
   // (BRANDING.md → Boxes, D), its leading corner lit.
@@ -23,7 +24,7 @@ export default function PowerPanel({ power }: { power: PowerStatus }) {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{headline}</h2>
         {percent != null && (
-          <span className="text-sm font-medium text-slate-500 dark:text-slate-400">Battery {percent}%</span>
+          <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{t('batteryPct', { percent })}</span>
         )}
       </div>
 
@@ -31,27 +32,14 @@ export default function PowerPanel({ power }: { power: PowerStatus }) {
           gives neither rate nor voltage, so two of the three tiles were a bare
           "—" — the first thing a newcomer saw, above their own device. */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {rate != null && (
-          <Stat label={charging || !acConnected ? `Rate ${rateLabel}` : 'Rate'} value={`${rate} W`} />
-        )}
-        {voltageV != null && <Stat label="Battery voltage" value={`${voltageV} V`} />}
-        <Stat label="Power source" value={acConnected ? 'AC adapter' : 'Battery'} />
+        {rate != null && <Stat label={t(charging ? 'rateInto' : 'rateFrom')} value={`${rate} W`} />}
+        {voltageV != null && <Stat label={t('voltage')} value={`${voltageV} V`} />}
+        <Stat label={t('source')} value={t(acConnected ? 'ac' : 'battery')} />
       </div>
 
       <p className="mt-3 flex items-start gap-1.5 text-[0.72rem] leading-relaxed text-slate-500 dark:text-slate-400">
         <span className="mt-px">ℹ️</span>
-        <span>
-          {detailed ? (
-            <>
-              This is the charge rate <strong className="text-slate-700 dark:text-slate-200">into the battery</strong> — not
-              the charger’s USB-C <strong className="text-slate-700 dark:text-slate-200">Power Delivery</strong> wattage.
-              At a high charge% the battery only sips power even from a big charger, and Windows can’t
-              see the negotiated PD contract (that lives in the port controller).
-            </>
-          ) : (
-            <>Only coarse AC on/off is available on this platform — detailed charge rate is Windows-only.</>
-          )}
-        </span>
+        <span>{t(detailed ? 'powerDetailed' : 'powerCoarse')}</span>
       </p>
     </div>
   )

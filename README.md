@@ -22,6 +22,13 @@ open source (AGPL-3.0).
 | Charge rate (W into battery) | WMI `root/wmi BatteryStatus` | Windows-only; **not** the charger's PD wattage |
 | **USB-C PD wattage (up to 240 W)** | ❌ not in software | negotiated in the port controller / UCSI; needs an inline PD tester |
 
+## Report, languages, window
+
+**Copy report** and **Save report** give the devices and power status as plain
+text, serial numbers included, for a help request or your own records. The
+window is in the suite's eight languages, and reopens at the size and place you
+left it.
+
 ## Organising devices
 
 - **Main area** — things you plugged in since launch, plus any flash drive / disk (always), plus anything you've revealed.

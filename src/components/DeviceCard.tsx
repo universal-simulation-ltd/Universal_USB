@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import { ValueChip } from '@unisim/sdk'
 import type { UsbDevice } from '../types'
+import { roleName } from '../i18n'
+import { useT } from '../lib/useT'
+import { speedNote, speedRate } from '../lib/words'
 
 // Tone the generation chip so USB 3 devices "pop" green, USB 2 amber, older
 // neutral — a quick at-a-glance signal of how modern the connection is.
@@ -43,8 +46,9 @@ export default function DeviceCard({
   // removes the card. See Docs_UNI_SIM/landmines.md.
   action?: { label: ReactNode; title: string; onClick: () => void }
 }) {
-  const name = device.product || `Device ${device.vendorId}:${device.productId}`
-  const maker = device.manufacturer || 'Unknown vendor'
+  const { t, language } = useT()
+  const name = device.product || t('deviceNamed', { id: `${device.vendorId}:${device.productId}` })
+  const maker = device.manufacturer || t('unknownVendor')
 
   // A device is a record carrying values and a standard, so it is the suite's
   // Key box (BRANDING.md → Boxes, C): its tab says what it is and which USB
@@ -52,7 +56,7 @@ export default function DeviceCard({
   // colour.
   return (
     <div className="card-in u-box u-box--key border-slate-200 bg-white p-5 pt-6 dark:border-slate-800 dark:bg-slate-900">
-      <span className="u-box__key">{device.isHub ? 'Hub' : 'Device'} · {device.usbVersion}</span>
+      <span className="u-box__key">{t(device.isHub ? 'hub' : 'device')} · {device.usbVersion}</span>
       {action && (
         <button
           type="button"
@@ -85,47 +89,39 @@ export default function DeviceCard({
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <Spec label={t('speed')} value={speedRate(t, device)} hint={speedNote(t, device)} />
+        <Spec label={t('usbVersion')} value={device.usbVersion} hint={t('fromDescriptor')} />
         <Spec
-          label="Speed"
-          value={device.speedRate ?? '—'}
-          hint={
-            device.speedEstimated
-              ? `${device.speedLabel} (${device.speedBasis === 'capabilities' ? 'max the device supports' : 'max for version'})`
-              : `${device.speedLabel} (real speed)`
-          }
-        />
-        <Spec label="USB version" value={device.usbVersion} hint="from device descriptor" />
-        <Spec
-          label="Connection"
-          value={device.dataCapable ? 'Data + power' : 'Power only'}
-          hint={device.dataCapable ? 'data lines active' : 'no data'}
+          label={t('connection')}
+          value={t(device.dataCapable ? 'dataPower' : 'powerOnly')}
+          hint={t(device.dataCapable ? 'dataActive' : 'noData')}
         />
         <Spec
-          label="Requested power"
+          label={t('requested')}
           value={device.requestedMa != null ? `${device.requestedMa} mA` : '—'}
-          hint={device.requestedWatts != null ? `≈ ${device.requestedWatts} W @ 5 V` : undefined}
+          hint={device.requestedWatts != null ? t('watts', { watts: device.requestedWatts }) : undefined}
         />
-        <Spec label="Role" value={device.roles[0] ?? 'Unknown'} hint={device.roles.slice(1).join(', ') || undefined} />
         <Spec
-          label="Location"
-          value={`Bus ${device.busNumber} · Addr ${device.deviceAddress}`}
-          hint={device.portPath ? `port ${device.portPath}` : undefined}
+          label={t('role')}
+          value={device.roles[0] ? roleName(language, device.roles[0]) : t('unknown')}
+          hint={device.roles.slice(1).map((r) => roleName(language, r)).join(', ') || undefined}
+        />
+        <Spec
+          label={t('location')}
+          value={t('busAddr', { bus: device.busNumber, addr: device.deviceAddress })}
+          hint={device.portPath ? t('port', { port: device.portPath }) : undefined}
         />
       </div>
 
       {device.serialNumber && (
         <p className="mt-3 font-mono text-xs text-slate-400">
-          Serial: <span className="text-slate-600 dark:text-slate-300">{device.serialNumber}</span>
+          {t('serial')}: <span className="text-slate-600 dark:text-slate-300">{device.serialNumber}</span>
         </p>
       )}
 
       <p className="mt-3 flex items-start gap-1.5 text-[0.72rem] leading-relaxed text-slate-500 dark:text-slate-400">
         <span className="mt-px">ℹ️</span>
-        <span>
-          <strong className="text-slate-700 dark:text-slate-200">Requested power</strong> is what this device asks for in
-          software. True USB-C <strong className="text-slate-700 dark:text-slate-200">Power Delivery</strong> wattage (up
-          to 240&nbsp;W) is negotiated in the port hardware and needs an inline PD tester to read.
-        </span>
+        <span>{t('pdNote')}</span>
       </p>
     </div>
   )

@@ -13,15 +13,35 @@ import ProductLogo from './components/ProductLogo'
 import { CONTAINER } from './lib/layout'
 import { useThemeStore } from './stores/themeStore'
 import { KNOWLEDGE_BASE } from './knowledge'
+import { useT } from './lib/useT'
+import { buildReport } from './lib/report'
 
 // "About this app". Since SDK 0.161 the SDK draws the row at the foot of "Tune
 // this app" and opens its own AboutAppDialog; it used to be the only row in an
 // actions menu (components/AppMenu.tsx, now gone).
 const ABOUT: AboutAppConfig = {
   repo:    'https://github.com/universal-simulation-ltd/Universal_USB',
-  subject: 'What the browser reads from the device',
-  plural:  true,
-  headline: 'Other tools want an install, or send what they find to a server.',
+  proof:   'https://github.com/universal-simulation-ltd/Universal_USB/blob/main/PRIVACY.md',
+  subject: {
+    en: 'What your USB devices report',
+    fr: 'Ce que vos appareils USB indiquent',
+    es: 'Lo que indican tus dispositivos USB',
+    it: 'Ciò che i tuoi dispositivi USB comunicano',
+    de: 'Was deine USB-Geräte melden',
+    'pt-BR': 'O que seus dispositivos USB informam',
+    'pt-PT': 'O que os seus dispositivos USB indicam',
+    tr: 'USB cihazlarınızın bildirdikleri',
+  },
+  headline: {
+    en: 'Some device tools send what they find to a server.',
+    fr: 'Certains outils envoient à un serveur ce qu’ils trouvent.',
+    es: 'Algunas herramientas envían a un servidor lo que encuentran.',
+    it: 'Alcuni strumenti inviano a un server ciò che trovano.',
+    de: 'Manche Geräte-Werkzeuge schicken ihre Funde an einen Server.',
+    'pt-BR': 'Algumas ferramentas enviam a um servidor o que encontram.',
+    'pt-PT': 'Algumas ferramentas enviam para um servidor o que encontram.',
+    tr: 'Bazı cihaz araçları bulduklarını bir sunucuya gönderir.',
+  },
   version: __APP_VERSION__,
   credits,
   noticesHref: 'https://github.com/universal-simulation-ltd/Universal_USB/blob/main/THIRD-PARTY-NOTICES.md',
@@ -50,6 +70,8 @@ export default function App() {
   const [hidden, setHidden] = useState<Set<string>>(() => loadKeys(HIDDEN_STORAGE_KEY))
   const [pinned, setPinned] = useState<Set<string>>(() => loadKeys(PINNED_STORAGE_KEY))
   const bridge = typeof window !== 'undefined' ? window.usbBridge : undefined
+  const { t, language } = useT()
+  const [said, setSaid] = useState<'copied' | 'copyFailed' | null>(null)
   // The RESOLVED theme ('system' already answered) — what the SDK chrome needs.
   const theme = useThemeStore((s) => s.effective)
 
@@ -124,6 +146,28 @@ export default function App() {
   }
 
   const devices = snapshot?.devices ?? []
+
+  // The report covers every device found, hidden and built-in ones included.
+  const report = () => buildReport(devices, power, language, new Date())
+
+  async function copyReport() {
+    try {
+      await navigator.clipboard.writeText(report())
+      setSaid('copied')
+    } catch {
+      setSaid('copyFailed')
+    }
+    window.setTimeout(() => setSaid(null), 2500)
+  }
+
+  function saveReport() {
+    const url = URL.createObjectURL(new Blob([report()], { type: 'text/plain;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `usb-report-${new Date().toISOString().slice(0, 10)}.txt`
+    a.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
 
   // Placement, most-specific override first:
   //   hidden           → Hidden section (restorable)
@@ -212,41 +256,44 @@ export default function App() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="max-w-2xl">
             <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
-              See what your USB device really is
+              {t('title')}
             </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Plug something in to see its USB version, its real speed when your computer reports it,
-              the power it asks for and what kind of device it is. Or test whether a cable carries data
-              or only charges. Nothing leaves your computer.
-            </p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('intro')}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => setTesting(true)} disabled={!bridge} className={buttonClass('primary')}>
-              🔌 Test a cable
+              🔌 {t('testCable')}
             </button>
             <button type="button" onClick={refresh} disabled={!bridge || scanning} className={btn}>
-              {scanning ? 'Scanning…' : '↻ Rescan'}
+              {scanning ? t('scanning') : `↻ ${t('rescan')}`}
             </button>
+            {snapshot && !snapshot.error && (
+              <>
+                <button type="button" onClick={() => void copyReport()} className={btn}>
+                  {t('copyReport')}
+                </button>
+                <button type="button" onClick={saveReport} className={btn}>
+                  {t('saveReport')}
+                </button>
+              </>
+            )}
+            <span role="status" className="text-sm text-slate-500 dark:text-slate-400">
+              {said ? t(said) : ''}
+            </span>
           </div>
         </div>
 
         {!bridge && (
           <Banner tone="warn">
-            Browsers aren’t allowed to read your USB ports, so this needs the free Universal USB Detector
-            desktop app for Windows or Mac —{' '}
+            {t('browserOnly')}{' '}
             <a href="https://opensource.unisim.co.uk/usb" className="font-semibold underline underline-offset-2">
-              get it here
+              {t('getIt')}
             </a>
-            . (Developers: <code className="font-mono">npm run electron:dev</code>.)
           </Banner>
         )}
 
         {snapshot?.error && (
-          <Banner tone="error">
-            Couldn’t read USB devices: <span className="font-mono">{snapshot.error}</span>. On Windows
-            you may need to <code className="font-mono">npm run rebuild</code> to build the native
-            binding for Electron.
-          </Banner>
+          <Banner tone="error">{t('readError', { error: snapshot.error })}</Banner>
         )}
 
         {power?.supported && (
@@ -256,7 +303,7 @@ export default function App() {
         )}
 
         {bridge && !snapshot && (
-          <p className="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">Scanning for devices…</p>
+          <p className="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">{t('scanningDevices')}</p>
         )}
 
         {/* Nothing plugged in yet: the suite's Viewfinder box, empty
@@ -265,20 +312,20 @@ export default function App() {
           <div className="u-box u-box--frame u-box--empty mt-12 rounded-lg bg-white/50 p-10 text-center dark:bg-slate-900/50">
             <div className="text-4xl">🔌</div>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-              Plug in a USB device and it’ll appear here automatically.
+              {t('plugIn')}
             </p>
             {background.length > 0 && (
-              <p className="mt-1 text-xs text-slate-400">Built-in devices are tucked away below.</p>
+              <p className="mt-1 text-xs text-slate-400">{t('tucked')}</p>
             )}
             {/* The other first action, offered where the eye already is. */}
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-              Not sure whether a cable does data or only charging?{' '}
+              {t('notSure')}{' '}
               <button
                 type="button"
                 onClick={() => setTesting(true)}
                 className="font-semibold text-orange-700 underline-offset-2 hover:underline dark:text-orange-400"
               >
-                Test a cable
+                {t('testCable')}
               </button>
             </p>
           </div>
@@ -298,7 +345,7 @@ export default function App() {
                     <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
                   </svg>
                 ),
-                title: 'Remove from main area',
+                title: t('removeMain'),
                 onClick: () => removeFromMain(device.key)
               }}
             />
@@ -306,24 +353,24 @@ export default function App() {
         </div>
 
         {background.length > 0 && (
-          <Section label={`Built-in & already-connected (${background.length})`}>
+          <Section label={t('builtIn', { count: background.length })}>
             {background.map((device) => (
               <DeviceCard
                 key={device.id}
                 device={device}
-                action={{ label: '＋', title: 'Show in main area', onClick: () => reveal(device.key) }}
+                action={{ label: '＋', title: t('showMain'), onClick: () => reveal(device.key) }}
               />
             ))}
           </Section>
         )}
 
         {hiddenList.length > 0 && (
-          <Section label={`Hidden (${hiddenList.length})`}>
+          <Section label={t('hidden', { count: hiddenList.length })}>
             {hiddenList.map((device) => (
               <DeviceCard
                 key={device.id}
                 device={device}
-                action={{ label: '↺', title: 'Restore this device', onClick: () => unhide(device.key) }}
+                action={{ label: '↺', title: t('restore'), onClick: () => unhide(device.key) }}
               />
             ))}
           </Section>

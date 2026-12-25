@@ -66,8 +66,13 @@ const read = (path) => readFileSync(join(ROOT, path), 'utf8').split('\n').filter
 
 // ── What it reads ────────────────────────────────────────────────────────────
 
+/** The one language's block of src/i18n.ts. */
+const strings = (lang) =>
+  [...read('src/i18n.ts').matchAll(new RegExp(`^  '${lang}': \\{\\n([\\s\\S]*?)^  \\},`, 'gm'))].map((m) => m[1]).join('\n')
+
 const sources = (lang) => [
   [`src/knowledge/${lang}.ts`, read(`src/knowledge/${lang}.ts`)],
+  [`src/i18n.ts (${lang})`, strings(lang)],
 ]
 
 // Real exceptions, each with the reason. Match on enough of the sentence that
