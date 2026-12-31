@@ -62,7 +62,7 @@ function formalAddress(text, lang) {
 }
 
 /** A source file without its comment lines, which may well name the old forms. */
-const read = (path) => readFileSync(join(ROOT, path), 'utf8').split('\n').filter((l) => !/^\s*(?:\/\/|\/?\*(?!\*))/.test(l)).join('\n')
+const read = (path) => readFileSync(join(ROOT, path), 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => !/^\s*(?:\/\/|\/?\*(?!\*))/.test(l)).join('\n')
 
 // ── What it reads ────────────────────────────────────────────────────────────
 

@@ -18,7 +18,7 @@ export function buildReport(devices: UsbDevice[], power: PowerStatus | null, lan
       [t('usbVersion'), d.usbVersion],
       [t('speed'), `${speedRate(t, d)}, ${speedNote(t, d)}`],
       [t('connection'), t(d.dataCapable ? 'dataPower' : 'powerOnly')],
-      [t('requested'), d.requestedMa != null ? `${d.requestedMa} mA (${t('watts', { watts: d.requestedWatts ?? 0 })})` : '—'],
+      [t('requested'), d.requestedMa != null ? `${d.requestedMa} mA (${t('watts', { watts: d.requestedWatts ?? 0 })})` : '-'],
       [t('role'), d.roles.map((r) => roleName(language, r)).join(', ') || t('unknown')],
       [t('location'), t('busAddr', { bus: d.busNumber, addr: d.deviceAddress }) + (d.portPath ? `, ${t('port', { port: d.portPath })}` : '')],
       ...(d.serialNumber ? ([[t('serial'), line(d.serialNumber)]] as [string, string][]) : []),

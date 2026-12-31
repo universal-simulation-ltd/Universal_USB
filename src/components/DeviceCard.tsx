@@ -30,7 +30,7 @@ function Spec({ label, value, hint }: { label: string; value: string; hint?: str
     <div className="rounded-lg bg-slate-50 px-3 py-2.5 ring-1 ring-slate-200 dark:bg-slate-800/60 dark:ring-slate-700">
       <div className="text-[0.7rem] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</div>
       <div className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{value}</div>
-      {hint && <div className="mt-0.5 text-[0.7rem] text-slate-400">{hint}</div>}
+      {hint && <div className="mt-0.5 text-[0.7rem] text-slate-500 dark:text-slate-400">{hint}</div>}
     </div>
   )
 }
@@ -82,7 +82,7 @@ export default function DeviceCard({
             </ValueChip>
           </div>
           <p className="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400">{maker}</p>
-          <p className="mt-0.5 font-mono text-xs text-slate-400">
+          <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
             {device.vendorId}:{device.productId}
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function DeviceCard({
         />
         <Spec
           label={t('requested')}
-          value={device.requestedMa != null ? `${device.requestedMa} mA` : '—'}
+          value={device.requestedMa != null ? `${device.requestedMa} mA` : '-'}
           hint={device.requestedWatts != null ? t('watts', { watts: device.requestedWatts }) : undefined}
         />
         <Spec
@@ -114,7 +114,7 @@ export default function DeviceCard({
       </div>
 
       {device.serialNumber && (
-        <p className="mt-3 font-mono text-xs text-slate-400">
+        <p className="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">
           {t('serial')}: <span className="text-slate-600 dark:text-slate-300">{device.serialNumber}</span>
         </p>
       )}

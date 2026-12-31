@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Universal USB Detector — try it in your browser</title>
+    <title>Universal USB Detector: try it in your browser</title>
     <!--
       Self-contained WebUSB demo for the marketing / download page. Drop it in an
       <iframe> or paste the <style>/<body>/<script> into an existing page.
@@ -58,7 +58,7 @@
     <div class="wrap">
       <h1>See what your USB device is 🔌</h1>
       <p class="sub">
-        Click below, pick a device, and your browser will read its identity — no install, nothing
+        Click below, pick a device, and your browser will read its identity. No install, nothing
         uploaded. For speed &amp; power on every device, grab the desktop app.
       </p>
       <button type="button" class="cta" id="pick">Identify a USB device</button>
@@ -101,12 +101,12 @@
               ${cell('USB version', version)}
               ${cell('VID:PID', `<span class="mono">${hex4(d.vendorId)}:${hex4(d.productId)}</span>`)}
               ${cell('Role', esc([...roles].join(', ')))}
-              ${cell('Serial', `<span class="mono">${esc(d.serialNumber || '—')}</span>`)}
+              ${cell('Serial', `<span class="mono">${esc(d.serialNumber || '-')}</span>`)}
               ${cell('Connection', 'Data + power')}
             </div>
             <p class="note">
               🖥️ <strong>Link speed</strong> and <strong>requested / delivered power</strong> aren’t
-              exposed to browsers — the <a href="#download" style="color:#5eead4">desktop app</a>
+              exposed to browsers. The <a href="#download" style="color:#5eead4">desktop app</a>
               reads those for every connected device automatically.
             </p>
           </div>`
@@ -115,7 +115,7 @@
       document.getElementById('pick').addEventListener('click', async () => {
         out.innerHTML = ''
         if (!('usb' in navigator)) {
-          out.innerHTML = `<p class="err">This browser doesn’t support WebUSB. Try Chrome or Edge — or use the desktop app.</p>`
+          out.innerHTML = `<p class="err">This browser doesn’t support WebUSB. Try Chrome or Edge, or use the desktop app.</p>`
           return
         }
         try {

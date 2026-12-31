@@ -258,7 +258,7 @@ export default function App() {
             <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
               {t('title')}
             </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('intro')}</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t('intro')}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => setTesting(true)} disabled={!bridge} className={buttonClass('primary')}>
@@ -315,7 +315,7 @@ export default function App() {
               {t('plugIn')}
             </p>
             {background.length > 0 && (
-              <p className="mt-1 text-xs text-slate-400">{t('tucked')}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t('tucked')}</p>
             )}
             {/* The other first action, offered where the eye already is. */}
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
@@ -331,7 +331,7 @@ export default function App() {
           </div>
         )}
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {main.map((device) => (
             <DeviceCard
               key={device.id}
@@ -385,10 +385,10 @@ export default function App() {
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <details className="mt-6">
-      <summary className="cursor-pointer text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+      <summary className="cursor-pointer text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
         {label}
       </summary>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">{children}</div>
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">{children}</div>
     </details>
   )
 }

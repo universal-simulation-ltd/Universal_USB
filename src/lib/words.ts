@@ -4,7 +4,7 @@ import type { Translate } from '../i18n'
 import type { UsbDevice } from '../types'
 
 export function speedRate(t: Translate, device: UsbDevice): string {
-  if (!device.speedRate) return '—'
+  if (!device.speedRate) return '-'
   const more = / or more$/.exec(device.speedRate)
   return more ? t('orMore', { rate: device.speedRate.slice(0, more.index) }) : device.speedRate
 }
